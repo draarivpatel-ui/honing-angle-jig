@@ -37,22 +37,22 @@
       "railTopZ": 24,
       "bedWidth": 60,
       "bedYMin": 6,
-      "bedYMax": 42,
+      "bedYMax": 36,
       "bedZMin": 9.5,
       "bedTopZ": 12,
       "bearingY": 48,
       "bearingZ": 10,
       "trunnionRadius": 4,
       "trunnionHalfLength": 2.5,
-      "cavityXMin": 36.65,
-      "cavityXMax": 42.35,
+      "cavityXMin": 31,
+      "cavityXMax": 35.35,
       "cavityYMin": 43.55,
       "cavityYMax": 52.45,
       "cavityFloorTopZ": 5.64
     },
     "roller": {
       "radius": 10,
-      "width": 74,
+      "width": 60,
       "trunnionRadius": 4,
       "trunnionLength": 5,
       "segments": 48
@@ -83,6 +83,7 @@
     ],
     "clearances": {
       "wedgeSideClearance": 0.3500000000000014,
+      "rollerSideClearance": 1,
       "trunnionEndClearance": 0.3500000000000014,
       "trunnionYRadialClearance": 0.45000000000000284,
       "trunnionBottomClearance": 0.3600000000000003
@@ -129,9 +130,9 @@
     },
     "honeset_carriage_body": {
       "filename": "honeset_carriage_body.stl",
-      "triangles": 5420,
-      "vertices": 2710,
-      "positiveVolumeMm3": 44528.4112000002,
+      "triangles": 3440,
+      "vertices": 1722,
+      "positiveVolumeMm3": 39055.18520000008,
       "bounds": {
         "min": [
           0,
@@ -149,13 +150,13 @@
           21
         ]
       },
-      "sha256": "72306c8ef9a36fb0382f30511e1dca91c7c89335f851a5e1cb39f46b6793b4af"
+      "sha256": "639c82d9c11275b547d9600c607af944038c0d7da8614e3fdc88be05b25e3b02"
     },
     "honeset_wide_roller": {
       "filename": "honeset_wide_roller.stl",
       "triangles": 576,
       "vertices": 290,
-      "positiveVolumeMm3": 23682.672316406097,
+      "positiveVolumeMm3": 19296.992257812355,
       "bounds": {
         "min": [
           0,
@@ -163,17 +164,17 @@
           0
         ],
         "max": [
-          84,
+          70,
           20,
           20
         ],
         "size": [
-          84,
+          70,
           20,
           20
         ]
       },
-      "sha256": "14eb7367ea3795a1de0f31531dd1b208ae1e88474f51aec3f6a53401dec8e651"
+      "sha256": "9d9299858839c5119adb2d5639682ba3788d5df1219da6dab93c12f46b4cbc4d"
     },
     "honeset_clamp_wedge": {
       "filename": "honeset_clamp_wedge.stl",

@@ -23,14 +23,13 @@ blade_max_width = 50;
 
 // Roller and bearing dimensions.
 roller_radius = 10;
-roller_width = 74;
+roller_width = 60;
 trunnion_radius = 4;
 trunnion_length = 5;
 bearing_y = 48;
 bearing_z = 10;
 bearing_cavity_y_radius = trunnion_radius + 0.45;
 bearing_cavity_floor_z = bearing_z - trunnion_radius - 0.36;
-bearing_cavity_x_length = trunnion_length + 2 * minimum_clearance;
 
 // Carriage dimensions.
 rail_inner_x = 31;
@@ -38,6 +37,7 @@ rail_outer_x = 44;
 rail_bottom_z = 3;
 rail_top_z = 24;
 bed_width = 60;
+bearing_cavity_x_length = roller_width / 2 + trunnion_length + minimum_clearance - rail_inner_x;
 bed_top_z = roller_height;
 bed_thickness = 2.5;
 wedge_width = 2 * rail_inner_x - 2 * minimum_clearance;
@@ -69,10 +69,10 @@ module angle_stop_block() {
 }
 
 module centering_rib(side = 1) {
-  // Eight overlapping stepped ribs approximate the 51 mm-to-12 mm centering funnel.
-  for (i = [0:7]) {
+  // Seven overlapping stepped ribs approximate the 51 mm-to-12 mm centering funnel.
+  for (i = [0:6]) {
     y0 = 8 + i * 4;
-    inner_abs = 25.5 - i * (19.5 / 7);
+    inner_abs = 25.5 - i * (19.5 / 6);
     translate([side == 1 ? inner_abs : -inner_abs - 4, y0, bed_top_z - 0.1])
       cube([4, 4, 2.3]);
   }
@@ -82,10 +82,11 @@ module carriage_body() {
     union() {
       // Blade support plate. Its top is the roller_height reference plane.
       translate([-bed_width / 2, 6, bed_top_z - bed_thickness])
-        cube([bed_width, 36, bed_thickness]);
-      // Front and rear cross-bracing.
+        cube([bed_width, 30, bed_thickness]);
+      // Front cross-bracing; rear corner blocks stop clear of the roller sweep.
       translate([-44, 0, 3]) cube([88, 8, 12]);
-      translate([-44, 52, 3]) cube([88, 6, 12]);
+      translate([-44, 52, 3]) cube([4, 6, 12]);
+      translate([40, 52, 3]) cube([4, 6, 12]);
       // Tall side cheeks; the wedge slides in the 62 mm channel between them.
       for (side = [-1, 1])
         translate([side == 1 ? rail_inner_x : -rail_outer_x, 4, rail_bottom_z])
@@ -97,7 +98,7 @@ module carriage_body() {
     // >=0.35 mm running clearance in the supported directions.
     for (side = [-1, 1])
       translate([
-        side == 1 ? 36.65 : -42.35,
+        side == 1 ? rail_inner_x : -(rail_inner_x + bearing_cavity_x_length),
         bearing_y - bearing_cavity_y_radius,
         bearing_cavity_floor_z
       ])

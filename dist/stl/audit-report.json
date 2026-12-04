@@ -2,15 +2,15 @@
   "schema": "honeset25-30-audit/v1",
   "ok": true,
   "partsAudited": 4,
-  "checksTotal": 40,
-  "checksPassed": 40,
+  "checksTotal": 41,
+  "checksPassed": 41,
   "checksFailed": 0,
   "meshViolations": 0,
   "totals": {
-    "triangles": 6108,
-    "edges": 9162,
+    "triangles": 4128,
+    "edges": 6192,
     "components": 4,
-    "volumeMm3": 115882.32667151545
+    "volumeMm3": 106023.42034493964
   },
   "meshAudits": [
     {
@@ -49,7 +49,7 @@
       "name": "honeset_carriage_body",
       "violations": [],
       "metrics": {
-        "volume": 44528.41148765394,
+        "volume": 39055.185108667574,
         "bounds": {
           "min": [
             0,
@@ -70,10 +70,10 @@
         "degenerate": 0,
         "nonFinite": 0,
         "normalMismatch": 0,
-        "edgeCount": 8130,
+        "edgeCount": 5160,
         "nonManifoldEdges": 0,
         "inconsistentOrientedEdges": 0,
-        "triangles": 5420,
+        "triangles": 3440,
         "components": 1
       }
     },
@@ -81,7 +81,7 @@
       "name": "honeset_wide_roller",
       "violations": [],
       "metrics": {
-        "volume": 23682.671749570625,
+        "volume": 19296.99180198118,
         "bounds": {
           "min": [
             0,
@@ -89,12 +89,12 @@
             0
           ],
           "max": [
-            84,
+            70,
             20,
             20
           ],
           "size": [
-            84,
+            70,
             20,
             20
           ]
@@ -176,12 +176,12 @@
     {
       "id": "honeset_carriage_body:watertight-manifold",
       "pass": true,
-      "detail": "8130 undirected edges, zero topology defects"
+      "detail": "5160 undirected edges, zero topology defects"
     },
     {
       "id": "honeset_carriage_body:positive-volume",
       "pass": true,
-      "detail": "44528.411 mm^3"
+      "detail": "39055.185 mm^3"
     },
     {
       "id": "honeset_carriage_body:single-shell",
@@ -191,7 +191,7 @@
     {
       "id": "honeset_carriage_body:manifest-sha256",
       "pass": true,
-      "detail": "72306c8ef9a36fb0382f30511e1dca91c7c89335f851a5e1cb39f46b6793b4af"
+      "detail": "639c82d9c11275b547d9600c607af944038c0d7da8614e3fdc88be05b25e3b02"
     },
     {
       "id": "honeset_carriage_body:bed-fit-x",
@@ -211,7 +211,7 @@
     {
       "id": "honeset_wide_roller:positive-volume",
       "pass": true,
-      "detail": "23682.672 mm^3"
+      "detail": "19296.992 mm^3"
     },
     {
       "id": "honeset_wide_roller:single-shell",
@@ -221,12 +221,12 @@
     {
       "id": "honeset_wide_roller:manifest-sha256",
       "pass": true,
-      "detail": "14eb7367ea3795a1de0f31531dd1b208ae1e88474f51aec3f6a53401dec8e651"
+      "detail": "9d9299858839c5119adb2d5639682ba3788d5df1219da6dab93c12f46b4cbc4d"
     },
     {
       "id": "honeset_wide_roller:bed-fit-x",
       "pass": true,
-      "detail": "84.000 mm <= 180 mm"
+      "detail": "70.000 mm <= 180 mm"
     },
     {
       "id": "honeset_wide_roller:bed-fit-y",
@@ -282,6 +282,11 @@
       "id": "clearance:wedgeSideClearance",
       "pass": true,
       "detail": "0.350 mm >= 0.35 mm"
+    },
+    {
+      "id": "clearance:rollerSideClearance",
+      "pass": true,
+      "detail": "1.000 mm >= 0.35 mm"
     },
     {
       "id": "clearance:trunnionEndClearance",

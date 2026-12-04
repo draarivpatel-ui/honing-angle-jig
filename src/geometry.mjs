@@ -16,20 +16,20 @@ export const DESIGN = Object.freeze({
     railTopZ: 24,
     bedWidth: 60,
     bedYMin: 6,
-    bedYMax: 42,
+    bedYMax: 36,
     bedZMin: 9.5,
     bedTopZ: 12,
     bearingY: 48,
     bearingZ: 10,
     trunnionRadius: 4,
     trunnionHalfLength: 2.5,
-    cavityXMin: 36.65,
-    cavityXMax: 42.35,
+    cavityXMin: 31,
+    cavityXMax: 35.35,
     cavityYMin: 43.55,
     cavityYMax: 52.45,
     cavityFloorTopZ: 5.64
   }),
-  roller: Object.freeze({ radius: 10, width: 74, trunnionRadius: 4, trunnionLength: 5, segments: 48 }),
+  roller: Object.freeze({ radius: 10, width: 60, trunnionRadius: 4, trunnionLength: 5, segments: 48 }),
   wedge: Object.freeze({ width: 61.3, yMin: 8, yMax: 34, frontBottomZ: 15, rearBottomZ: 18.2, topZ: 21 })
 });
 
@@ -324,20 +324,19 @@ export function createCarriageBody(design = DESIGN) {
   const boxes = [
     { x: [-c.bedWidth / 2, c.bedWidth / 2], y: [c.bedYMin, c.bedYMax], z: [c.bedZMin, c.bedTopZ] },
     { x: [-44, 44], y: [0, 8], z: [3, 15] },
-    { x: [-44, 44], y: [52, 58], z: [3, 15] }
+    // The rear corners stop clear of the roller sweep; a full-width rear
+    // cross-brace would pass through the roller at its back edge.
+    { x: [-44, -40], y: [52, 58], z: [3, 15] },
+    { x: [40, 44], y: [52, 58], z: [3, 15] }
   ];
   for (const side of [-1, 1]) {
-    const xa = side === 1 ? 31 : -36.65;
-    const xb = side === 1 ? 36.65 : -31;
-    boxes.push({ x: [xa, xb], y: [4, 56], z: [c.railBottomZ, c.railTopZ] });
-    const xc = side === 1 ? 42.35 : -44;
-    const xd = side === 1 ? 44 : -42.35;
-    boxes.push({ x: [xc, xd], y: [4, 56], z: [c.railBottomZ, c.railTopZ] });
-    const xe = side === 1 ? 36.65 : -42.35;
-    const xf = side === 1 ? 42.35 : -36.65;
-    boxes.push({ x: [xe, xf], y: [4, c.cavityYMin], z: [c.railBottomZ, c.railTopZ] });
-    boxes.push({ x: [xe, xf], y: [c.cavityYMax, 56], z: [c.railBottomZ, c.railTopZ] });
-    boxes.push({ x: [xe, xf], y: [c.cavityYMin, c.cavityYMax], z: [c.railBottomZ, c.cavityFloorTopZ] });
+    const xr = (inner, outer) => side === 1 ? [inner, outer] : [-outer, -inner];
+    // The trunnion pocket opens toward the central channel so the roller can
+    // be lowered into place, then closes before the outer rail face.
+    boxes.push({ x: xr(c.cavityXMax, c.railOuterX), y: [4, 56], z: [c.railBottomZ, c.railTopZ] });
+    boxes.push({ x: xr(c.railInnerX, c.cavityXMax), y: [4, c.cavityYMin], z: [c.railBottomZ, c.railTopZ] });
+    boxes.push({ x: xr(c.railInnerX, c.cavityXMax), y: [c.cavityYMax, 56], z: [c.railBottomZ, c.railTopZ] });
+    boxes.push({ x: xr(c.railInnerX, c.cavityXMax), y: [c.cavityYMin, c.cavityYMax], z: [c.railBottomZ, c.cavityFloorTopZ] });
   }
 
   // Stepped rectilinear centering ribs approximate a 51 mm-to-12 mm funnel.
@@ -345,7 +344,7 @@ export function createCarriageBody(design = DESIGN) {
   // merge them into the carriage as one watertight shell rather than leaving
   // intersecting auxiliary solids.
   const centeringSteps = [];
-  const stepCount = 8;
+  const stepCount = 7;
   for (let i = 0; i < stepCount; i++) {
     const y0 = 8 + i * 4;
     const innerAbs = 25.5 - i * (19.5 / (stepCount - 1));
@@ -411,7 +410,7 @@ export function mechanicalMeasurements(design = DESIGN) {
   const guideWidth = 2 * c.railInnerX;
   const wedgeSideClearance = (guideWidth - w.width) / 2;
   const cavityYRadius = (c.cavityYMax - c.cavityYMin) / 2;
-  const trunnionEndClearance = (c.cavityXMax - c.cavityXMin - design.roller.trunnionLength) / 2;
+  const trunnionEndClearance = c.cavityXMax - (design.roller.width / 2 + design.roller.trunnionLength);
   const wedgeVerticalThicknesses = [
     w.topZ - w.frontBottomZ,
     w.topZ - w.rearBottomZ
@@ -420,6 +419,7 @@ export function mechanicalMeasurements(design = DESIGN) {
     projectionLengths: lengths,
     clearances: {
       wedgeSideClearance,
+      rollerSideClearance: c.railInnerX - design.roller.width / 2,
       trunnionEndClearance,
       trunnionYRadialClearance: cavityYRadius - c.trunnionRadius,
       trunnionBottomClearance: (c.bearingZ - c.trunnionRadius) - c.cavityFloorTopZ

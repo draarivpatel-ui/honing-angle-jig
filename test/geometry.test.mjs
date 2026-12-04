@@ -61,6 +61,9 @@ test('roller geometry uses the documented reference height', () => {
   assert.equal(DESIGN.rollerHeight, 12);
   assert.equal(DESIGN.carriage.bedTopZ, 12);
   assert.equal(DESIGN.carriage.bearingZ - DESIGN.roller.radius, 0);
+  assert.ok(DESIGN.roller.width / 2 + DESIGN.limits.minClearance <= DESIGN.carriage.railInnerX);
+  assert.ok(DESIGN.carriage.bedYMax + DESIGN.limits.minClearance <= DESIGN.carriage.bearingY - DESIGN.roller.radius);
+  assert.ok(DESIGN.roller.width / 2 + DESIGN.roller.trunnionLength + DESIGN.limits.minClearance <= DESIGN.carriage.cavityXMax);
 });
 
 
