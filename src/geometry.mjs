@@ -4,7 +4,7 @@ export const DESIGN = Object.freeze({
   name: 'HoneSet 25/30',
   rollerHeight: 12,
   anglesDeg: Object.freeze([25, 30, 35]),
-  blade: Object.freeze({ minWidth: 12, maxWidth: 50, maxThickness: 6 }),
+  blade: Object.freeze({ minWidth: 12, maxWidth: 50, minThickness: 1, maxThickness: 6 }),
   limits: Object.freeze({ minClearance: 0.35, minStructuralWall: 2.4, bedX: 180, bedY: 180 }),
   stop: Object.freeze({ width: 78, baseDepth: 38, baseThickness: 6, riserHeight: 12, laneWidth: 26 }),
   carriage: Object.freeze({
@@ -24,13 +24,22 @@ export const DESIGN = Object.freeze({
     trunnionRadius: 4,
     trunnionHalfLength: 2.5,
     cavityXMin: 31,
-    cavityXMax: 35.35,
-    cavityYMin: 43.55,
-    cavityYMax: 52.45,
-    cavityFloorTopZ: 5.64
+    cavityXMax: 35.6,
+    cavityYMin: 43.4,
+    cavityYMax: 52.6,
+    cavityFloorTopZ: 5.5,
+    frontBraceTopZ: 12
   }),
   roller: Object.freeze({ radius: 10, width: 60, trunnionRadius: 4, trunnionLength: 5, segments: 48 }),
-  wedge: Object.freeze({ width: 61.3, yMin: 8, yMax: 34, frontBottomZ: 15, rearBottomZ: 18.2, topZ: 21 })
+  wedge: Object.freeze({
+    width: 11,
+    yMin: 8,
+    yMax: 34,
+    frontBottomZ: 15,
+    rearBottomZ: 18.2,
+    topZ: 21,
+    travel: Object.freeze({ yMin: -4, yMax: 3, zMin: -2, zMax: 3 })
+  })
 });
 
 export function degToRad(deg) {
@@ -323,7 +332,7 @@ export function createCarriageBody(design = DESIGN) {
   const c = design.carriage;
   const boxes = [
     { x: [-c.bedWidth / 2, c.bedWidth / 2], y: [c.bedYMin, c.bedYMax], z: [c.bedZMin, c.bedTopZ] },
-    { x: [-44, 44], y: [0, 8], z: [3, 15] },
+    { x: [-44, 44], y: [0, 8], z: [3, c.frontBraceTopZ] },
     // The rear corners stop clear of the roller sweep; a full-width rear
     // cross-brace would pass through the roller at its back edge.
     { x: [-44, -40], y: [52, 58], z: [3, 15] },
@@ -390,6 +399,60 @@ export function createClampWedge(design = DESIGN) {
   };
 }
 
+export function convexHullYZ(points) {
+  const unique = [...new Map(points.map((p) => [`${p[0]}|${p[1]}`, p])).values()]
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (unique.length <= 2) return unique;
+  const cross2 = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower = [];
+  for (const p of unique) {
+    while (lower.length >= 2 && cross2(lower[lower.length - 2], lower[lower.length - 1], p) <= 1e-12) lower.pop();
+    lower.push(p);
+  }
+  const upper = [];
+  for (let i = unique.length - 1; i >= 0; i--) {
+    const p = unique[i];
+    while (upper.length >= 2 && cross2(upper[upper.length - 2], upper[upper.length - 1], p) <= 1e-12) upper.pop();
+    upper.push(p);
+  }
+  lower.pop();
+  upper.pop();
+  return lower.concat(upper);
+}
+
+export function createWedgeTravelSweep(design = DESIGN) {
+  const w = design.wedge;
+  const baseProfile = createClampWedge(design).spec.profile;
+  const points = [];
+  for (const [y, z] of baseProfile) {
+    for (const dy of [w.travel.yMin, w.travel.yMax]) {
+      for (const dz of [w.travel.zMin, w.travel.zMax]) points.push([y + dy, z + dz]);
+    }
+  }
+  const profile = convexHullYZ(points);
+  return {
+    mesh: extrudeYZProfile(profile, w.width, 0),
+    spec: { profile, baseProfile, travel: w.travel }
+  };
+}
+
+export function translateMesh(mesh, offset) {
+  return transformMesh(mesh, ([x, y, z]) => [x + offset[0], y + offset[1], z + offset[2]]);
+}
+
+export function createAssemblyParts(design = DESIGN) {
+  const parts = createPartSet(design);
+  return {
+    'honeset_angle_stop_block': {
+      mesh: translateMesh(parts.honeset_angle_stop_block.mesh, [0, 70, 0]),
+      transform: { translate: [0, 70, 0] }
+    },
+    'honeset_carriage_body': { mesh: parts.honeset_carriage_body.mesh, transform: { translate: [0, 0, 0] } },
+    'honeset_wide_roller': { mesh: parts.honeset_wide_roller.mesh, transform: { translate: [0, 0, 0] } },
+    'honeset_clamp_wedge': { mesh: parts.honeset_clamp_wedge.mesh, transform: { translate: [0, 0, 0] } }
+  };
+}
+
 export function createPartSet(design = DESIGN) {
   const stop = createAngleStopBlock(design);
   const carriage = createCarriageBody(design);
@@ -407,8 +470,8 @@ export function mechanicalMeasurements(design = DESIGN) {
   const lengths = design.anglesDeg.map((angleDeg) => ({ angleDeg, length: projectionLength(angleDeg, design.rollerHeight) }));
   const c = design.carriage;
   const w = design.wedge;
-  const guideWidth = 2 * c.railInnerX;
-  const wedgeSideClearance = (guideWidth - w.width) / 2;
+  const centeringExitWidth = 12;
+  const wedgeCenteringRibClearance = (centeringExitWidth - w.width) / 2;
   const cavityYRadius = (c.cavityYMax - c.cavityYMin) / 2;
   const trunnionEndClearance = c.cavityXMax - (design.roller.width / 2 + design.roller.trunnionLength);
   const wedgeVerticalThicknesses = [
@@ -418,7 +481,10 @@ export function mechanicalMeasurements(design = DESIGN) {
   return {
     projectionLengths: lengths,
     clearances: {
-      wedgeSideClearance,
+      wedgeCenteringRibClearance,
+      wedgeLowestFrontBraceClearance: (w.frontBottomZ + w.travel.zMin) - c.frontBraceTopZ,
+      wedgeLowestBedClearance: (w.frontBottomZ + w.travel.zMin) - c.bedTopZ,
+      wedgeRearTravelRollerClearance: (c.bearingY - design.roller.radius) - (w.yMax + w.travel.yMax),
       rollerSideClearance: c.railInnerX - design.roller.width / 2,
       trunnionEndClearance,
       trunnionYRadialClearance: cavityYRadius - c.trunnionRadius,
@@ -434,9 +500,11 @@ export function mechanicalMeasurements(design = DESIGN) {
     bladeSupport: {
       bedWidth: c.bedWidth,
       centeringEntryWidth: 51,
-      centeringExitWidth: 12,
+      centeringExitWidth,
       minWidth: design.blade.minWidth,
-      maxWidth: design.blade.maxWidth
+      maxWidth: design.blade.maxWidth,
+      minThickness: design.blade.minThickness,
+      maxThickness: design.blade.maxThickness
     }
   };
 }

@@ -3,7 +3,7 @@
 **HoneSet 25/30** is a zero-hardware printable woodworking sharpening jig concept for chisels and plane irons. It combines:
 
 1. a stepped angle-setting stop block with exact projection stops for **25°**, **30°**, and **35°** bevels; and
-2. a wide-roller honing carriage with a converging self-centering blade bed and a sliding wedge clamp for nominal **12–50 mm** blades.
+2. a wide-roller honing carriage with a converging self-centering blade bed and a central sliding wedge clamp concept for nominal **12-50 mm** blades.
 
 The repository is deliberately local-only and dependency-free. The interactive calculator is a single HTML file; the mesh generator, STL writer, audit script, and tests use only the Node.js standard library.
 
@@ -30,8 +30,12 @@ Major FDM constraints encoded in the design and audit:
 - minimum sliding/rotating clearance: **0.35 mm**
 - minimum structural wall: **2.4 mm**
 - maximum footprint for each printed part: **180 x 180 mm**
-- blade width capacity: **12–50 mm**
-- nominal blade thickness envelope: **up to 6 mm**
+- blade width capacity: **12-50 mm**
+- nominal blade thickness envelope: **1-6 mm**
+
+The clamp wedge is intentionally narrow. The tightest centering-rib throat is 12 mm wide, so the 11 mm wedge would have 0.5 mm clearance per side if it entered that throat. In the centered modeled travel it never overlaps a rib in width, and over the narrowest ribs it also rides above the rib tops, so it is not side-guided in this CAD concept. The audit models the full designed wedge envelope: 4 mm forward, 3 mm rearward, 2 mm downward for a 1 mm blade, and 3 mm upward for a 6 mm blade. The front cross-brace is flush with the blade bed and keeps at least 1.0 mm clearance over that envelope. The bearing pockets use 0.5 mm or more running clearance around the roller trunnions.
+
+The mesh audit checks every assembled pair among the carriage, roller, and wedge for surface intersection and containment, then checks the convex swept wedge envelope against the carriage and roller. The stop block is omitted because its spaced assembly-view position is visualization-only and real registration contact is not a clearance joint. Passing means zero rigid-body interference and at least 0.35 mm separation in the modeled CAD poses. This is a geometric check only; it is not a print-fit or clamp-force measurement.
 
 ## Files
 
@@ -41,7 +45,8 @@ openscad/honeset25_30.scad       Parametric OpenSCAD source
 src/geometry.mjs                 Parametric geometry primitives and part definitions
 src/generate.mjs                 Binary STL and manifest generator
 src/stl.mjs                      Binary STL writer/reader
-src/audit.mjs                    Mechanical/manifold/bed-fit audit
+src/collision.mjs                Triangle pair separation and intersection analysis
+src/audit.mjs                    Mechanical/manifold/bed-fit/assembly audit
 tools/local-git.mjs              Fallback loose-object Git initializer used when git is unavailable
 test/*.test.mjs                  Deterministic node:test suite
 dist/stl/*.stl                   Generated binary STL artifacts
@@ -99,10 +104,10 @@ The default assembly view spaces the stop block behind the carriage for visualiz
 These are conservative starting points for a 0.4 mm nozzle:
 
 - material: PETG or PLA+; PETG preferred for toughness
-- layer height: 0.16–0.20 mm
+- layer height: 0.16-0.20 mm
 - perimeters: 4 minimum
 - top/bottom layers: 5 minimum
-- infill: 35–50% gyroid or cubic
+- infill: 35-50% gyroid or cubic
 - avoid brittle silk/matte blends for the wedge and bearing features
 - print the roller with its axis horizontal or split-orient it as best suited to your slicer; remove all bearing-surface artifacts before assembly
 - print one part at a time until fit is confirmed
@@ -115,7 +120,7 @@ The bearing and wedge are dimensioned for nominal FDM clearance, but printer cal
 2. Confirm the reference height and required projection length.
 3. Register the carriage against the zero face of the stop block.
 4. Insert the blade in the converging centering bed and touch its edge to the selected 25°, 30°, or 35° stop.
-5. Slide the wedge forward until it clamps the blade.
+5. Slide the central wedge until it bears on the blade without slipping. The CAD does not prove clamping force, so verify the hold manually before honing.
 6. Hone with the roller on a flat abrasive plate or stone.
 7. Verify the resulting bevel angle independently before relying on it.
 

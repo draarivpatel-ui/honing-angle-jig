@@ -20,7 +20,7 @@ test('strict audit passes the generated artifact set', () => {
   assert.equal(report.checksFailed, 0);
   assert.equal(report.checksPassed, report.checksTotal);
   assert.equal(report.meshViolations, 0);
-  assert.equal(report.totals.triangles, 4128);
+  assert.equal(report.totals.triangles, 3904);
 });
 
 test('audit detects a corrupted non-manifold STL', () => {
@@ -61,7 +61,7 @@ test('audit report exposes stable machine-readable counts', () => {
   assert.equal(typeof report.totals.edges, 'number');
   assert.equal(typeof report.totals.components, 'number');
   assert.equal(typeof report.checksTotal, 'number');
-  assert.match(formatAuditReport(report), /checks: 41\/41 passed/);
+  assert.match(formatAuditReport(report), /checks: 49\/49 passed/);
 });
 
 

@@ -2,15 +2,15 @@
   "schema": "honeset25-30-audit/v1",
   "ok": true,
   "partsAudited": 4,
-  "checksTotal": 41,
-  "checksPassed": 41,
+  "checksTotal": 49,
+  "checksPassed": 49,
   "checksFailed": 0,
   "meshViolations": 0,
   "totals": {
-    "triangles": 4128,
-    "edges": 6192,
+    "triangles": 3904,
+    "edges": 5856,
     "components": 4,
-    "volumeMm3": 106023.42034493964
+    "volumeMm3": 98324.87602619574
   },
   "meshAudits": [
     {
@@ -49,7 +49,7 @@
       "name": "honeset_carriage_body",
       "violations": [],
       "metrics": {
-        "volume": 39055.185108667574,
+        "volume": 37110.96067146302,
         "bounds": {
           "min": [
             0,
@@ -70,10 +70,10 @@
         "degenerate": 0,
         "nonFinite": 0,
         "normalMismatch": 0,
-        "edgeCount": 5160,
+        "edgeCount": 4824,
         "nonManifoldEdges": 0,
         "inconsistentOrientedEdges": 0,
-        "triangles": 3440,
+        "triangles": 3216,
         "components": 1
       }
     },
@@ -113,7 +113,7 @@
       "name": "honeset_clamp_wedge",
       "violations": [],
       "metrics": {
-        "volume": 7012.719874720575,
+        "volume": 1258.3999931812286,
         "bounds": {
           "min": [
             0,
@@ -121,12 +121,12 @@
             0
           ],
           "max": [
-            61.29999923706055,
+            11,
             26,
             6
           ],
           "size": [
-            61.29999923706055,
+            11,
             26,
             6
           ]
@@ -142,6 +142,97 @@
       }
     }
   ],
+  "assemblyInterference": {
+    "minimumClearance": 0.35,
+    "ok": true,
+    "pairs": [
+      {
+        "id": "assembly:honeset_carriage_body/honeset_wide_roller",
+        "pose": "assembled",
+        "first": "honeset_carriage_body",
+        "second": "honeset_wide_roller",
+        "interferes": false,
+        "reason": "disjoint",
+        "witness": {
+          "firstTriangle": 605,
+          "secondTriangle": 71
+        },
+        "minDistance": 0.5,
+        "minDistanceSquared": 0.25,
+        "evaluatedPairs": 715,
+        "broadphaseSkipped": 1851701,
+        "complete": true
+      },
+      {
+        "id": "assembly:honeset_carriage_body/honeset_clamp_wedge",
+        "pose": "assembled",
+        "first": "honeset_carriage_body",
+        "second": "honeset_clamp_wedge",
+        "interferes": false,
+        "reason": "disjoint",
+        "witness": {
+          "firstTriangle": 1603,
+          "secondTriangle": 0
+        },
+        "minDistance": 3,
+        "minDistanceSquared": 9,
+        "evaluatedPairs": 491,
+        "broadphaseSkipped": 38101,
+        "complete": true
+      },
+      {
+        "id": "assembly:honeset_wide_roller/honeset_clamp_wedge",
+        "pose": "assembled",
+        "first": "honeset_wide_roller",
+        "second": "honeset_clamp_wedge",
+        "interferes": false,
+        "reason": "disjoint",
+        "witness": {
+          "firstTriangle": 231,
+          "secondTriangle": 0
+        },
+        "minDistance": 6.225181679305202,
+        "minDistanceSquared": 38.75288694035714,
+        "evaluatedPairs": 666,
+        "broadphaseSkipped": 6246,
+        "complete": true
+      },
+      {
+        "id": "assembly-travel:honeset_clamp_wedge_sweep/honeset_carriage_body",
+        "pose": "full-wedge-yz-travel-sweep",
+        "first": "honeset_clamp_wedge_sweep",
+        "second": "honeset_carriage_body",
+        "interferes": false,
+        "reason": "disjoint",
+        "witness": {
+          "firstTriangle": 0,
+          "secondTriangle": 1591
+        },
+        "minDistance": 1,
+        "minDistanceSquared": 1,
+        "evaluatedPairs": 190,
+        "broadphaseSkipped": 51266,
+        "complete": true
+      },
+      {
+        "id": "assembly-travel:honeset_clamp_wedge_sweep/honeset_wide_roller",
+        "pose": "full-wedge-yz-travel-sweep",
+        "first": "honeset_clamp_wedge_sweep",
+        "second": "honeset_wide_roller",
+        "interferes": false,
+        "reason": "disjoint",
+        "witness": {
+          "firstTriangle": 0,
+          "secondTriangle": 231
+        },
+        "minDistance": 2.629526795342364,
+        "minDistanceSquared": 6.914411167423484,
+        "evaluatedPairs": 203,
+        "broadphaseSkipped": 9013,
+        "complete": true
+      }
+    ]
+  },
   "checks": [
     {
       "id": "honeset_angle_stop_block:watertight-manifold",
@@ -176,12 +267,12 @@
     {
       "id": "honeset_carriage_body:watertight-manifold",
       "pass": true,
-      "detail": "5160 undirected edges, zero topology defects"
+      "detail": "4824 undirected edges, zero topology defects"
     },
     {
       "id": "honeset_carriage_body:positive-volume",
       "pass": true,
-      "detail": "39055.185 mm^3"
+      "detail": "37110.961 mm^3"
     },
     {
       "id": "honeset_carriage_body:single-shell",
@@ -191,7 +282,7 @@
     {
       "id": "honeset_carriage_body:manifest-sha256",
       "pass": true,
-      "detail": "639c82d9c11275b547d9600c607af944038c0d7da8614e3fdc88be05b25e3b02"
+      "detail": "ec75e5c74817cf0db49b46f2fff12fe5b3f3136e68b051561f78745d02e3aca7"
     },
     {
       "id": "honeset_carriage_body:bed-fit-x",
@@ -241,7 +332,7 @@
     {
       "id": "honeset_clamp_wedge:positive-volume",
       "pass": true,
-      "detail": "7012.720 mm^3"
+      "detail": "1258.400 mm^3"
     },
     {
       "id": "honeset_clamp_wedge:single-shell",
@@ -251,12 +342,12 @@
     {
       "id": "honeset_clamp_wedge:manifest-sha256",
       "pass": true,
-      "detail": "510bdc2e44defa201de6d72ab1ef59923d63fa77fc48a57f6fd62f16a1d365ca"
+      "detail": "e47bef9367ecb2c665cbe0a8c8f0db828042c7bee2c20697c0cf32c2940232ab"
     },
     {
       "id": "honeset_clamp_wedge:bed-fit-x",
       "pass": true,
-      "detail": "61.300 mm <= 180 mm"
+      "detail": "11.000 mm <= 180 mm"
     },
     {
       "id": "honeset_clamp_wedge:bed-fit-y",
@@ -279,9 +370,24 @@
       "detail": "L=20.921361547 mm from 12/sin(35°)"
     },
     {
-      "id": "clearance:wedgeSideClearance",
+      "id": "clearance:wedgeCenteringRibClearance",
       "pass": true,
-      "detail": "0.350 mm >= 0.35 mm"
+      "detail": "0.500 mm >= 0.35 mm"
+    },
+    {
+      "id": "clearance:wedgeLowestFrontBraceClearance",
+      "pass": true,
+      "detail": "1.000 mm >= 0.35 mm"
+    },
+    {
+      "id": "clearance:wedgeLowestBedClearance",
+      "pass": true,
+      "detail": "1.000 mm >= 0.35 mm"
+    },
+    {
+      "id": "clearance:wedgeRearTravelRollerClearance",
+      "pass": true,
+      "detail": "1.000 mm >= 0.35 mm"
     },
     {
       "id": "clearance:rollerSideClearance",
@@ -291,17 +397,17 @@
     {
       "id": "clearance:trunnionEndClearance",
       "pass": true,
-      "detail": "0.350 mm >= 0.35 mm"
+      "detail": "0.600 mm >= 0.35 mm"
     },
     {
       "id": "clearance:trunnionYRadialClearance",
       "pass": true,
-      "detail": "0.450 mm >= 0.35 mm"
+      "detail": "0.600 mm >= 0.35 mm"
     },
     {
       "id": "clearance:trunnionBottomClearance",
       "pass": true,
-      "detail": "0.360 mm >= 0.35 mm"
+      "detail": "0.500 mm >= 0.35 mm"
     },
     {
       "id": "wall:stopBaseThickness",
@@ -316,7 +422,7 @@
     {
       "id": "wall:carriagePocketFloorThickness",
       "pass": true,
-      "detail": "2.640 mm >= 2.4 mm"
+      "detail": "2.500 mm >= 2.4 mm"
     },
     {
       "id": "wall:wedgeMinimumThickness",
@@ -327,6 +433,31 @@
       "id": "wall:centeringRibNominalWidth",
       "pass": true,
       "detail": "4.000 mm >= 2.4 mm"
+    },
+    {
+      "id": "assembly:honeset_carriage_body/honeset_wide_roller",
+      "pass": true,
+      "detail": "minimum separation 0.500 mm >= 0.350 mm across 715 evaluated triangle pairs"
+    },
+    {
+      "id": "assembly:honeset_carriage_body/honeset_clamp_wedge",
+      "pass": true,
+      "detail": "minimum separation 3.000 mm >= 0.350 mm across 491 evaluated triangle pairs"
+    },
+    {
+      "id": "assembly:honeset_wide_roller/honeset_clamp_wedge",
+      "pass": true,
+      "detail": "minimum separation 6.225 mm >= 0.350 mm across 666 evaluated triangle pairs"
+    },
+    {
+      "id": "assembly-travel:honeset_clamp_wedge_sweep/honeset_carriage_body",
+      "pass": true,
+      "detail": "minimum separation 1.000 mm >= 0.350 mm across 190 evaluated triangle pairs"
+    },
+    {
+      "id": "assembly-travel:honeset_clamp_wedge_sweep/honeset_wide_roller",
+      "pass": true,
+      "detail": "minimum separation 2.630 mm >= 0.350 mm across 203 evaluated triangle pairs"
     },
     {
       "id": "blade-range:minimum",

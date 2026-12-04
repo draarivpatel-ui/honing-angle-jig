@@ -18,7 +18,9 @@ test('calculator is fully offline and has no external runtime assets', () => {
 test('calculator contains required formula, presets, capacity checks, and diagram', () => {
   assert.match(html, /L = h \/ sin\(θ\)/);
   for (const angle of ['25', '30', '35']) assert.match(html, new RegExp(`data-angle="${angle}"`));
-  assert.match(html, /12–50 mm/);
+  assert.match(html, /12-50 mm/);
+  assert.match(html, /1-6 mm nominal clamp envelope/);
+  assert.match(html, /thick>=1&&thick<=6/);
   assert.match(html, /<svg id="diagram"/);
 });
 
@@ -29,6 +31,12 @@ test('OpenSCAD source is parametric, self-contained, and uses the exact projecti
   assert.match(scad, /minimum_wall = 2\.4;/);
   assert.match(scad, /blade_min_width = 12;/);
   assert.match(scad, /blade_max_width = 50;/);
+  assert.match(scad, /blade_min_thickness = 1;/);
+  assert.match(scad, /blade_max_thickness = 6;/);
+  assert.match(scad, /bearing_end_clearance = 0\.6;/);
+  assert.match(scad, /front_brace_top_z = 12;/);
+  assert.match(scad, /wedge_width = 11;/);
+  assert.match(scad, /wedge_vertical_rise = 3;/);
   assert.doesNotMatch(scad, /^\s*(use|include)\s*</m);
 });
 

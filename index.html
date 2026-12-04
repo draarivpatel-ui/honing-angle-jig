@@ -39,8 +39,8 @@
 <div class="result">30° micro<strong id="l30">24.000 mm</strong></div>
 <div class="result">35° steep<strong id="l35">20.918 mm</strong></div>
 </div>
-<p id="capacity" class="ok">Blade width is within the 12–50 mm printed carriage range.</p>
-<p id="thick" class="ok">Blade thickness is within the 6 mm nominal clamp envelope.</p>
+<p id="capacity" class="ok">Blade width is within the 12-50 mm printed carriage range.</p>
+<p id="thick" class="ok">Blade thickness is within the 1-6 mm nominal clamp envelope.</p>
 <p class="note">Measure projection from the front registration plane of the carriage to the cutting edge. Re-measure after the first honing pass; abrasive wear and blade thickness tolerances can shift the effective angle slightly.</p>
 </div>
 <div class="card">
@@ -96,10 +96,10 @@ setText('hOut',fmt(h));setText('aOut',a.toFixed(2));
 setText('customLength',fmt(projection(h,a)));
 setText('l25',fmt(projection(h,25))+' mm');setText('l30',fmt(projection(h,30))+' mm');setText('l35',fmt(projection(h,35))+' mm');
 const cap=$('capacity'),th=$('thick');
-cap.textContent=width>=12&&width<=50?'Blade width is within the 12–50 mm printed carriage range.':'Blade width is outside the 12–50 mm printed carriage range.';
+cap.textContent=width>=12&&width<=50?'Blade width is within the 12-50 mm printed carriage range.':'Blade width is outside the 12-50 mm printed carriage range.';
 cap.className=width>=12&&width<=50?'ok':'bad';
-th.textContent=thick>0&&thick<=6?'Blade thickness is within the 6 mm nominal clamp envelope.':'Blade thickness is outside the 6 mm nominal clamp envelope.';
-th.className=thick>0&&thick<=6?'ok':'bad';
+th.textContent=thick>=1&&thick<=6?'Blade thickness is within the 1-6 mm nominal clamp envelope.':'Blade thickness is outside the 1-6 mm nominal clamp envelope.';
+th.className=thick>=1&&thick<=6?'ok':'bad';
 draw(h,a);
 }
 function draw(h,a){

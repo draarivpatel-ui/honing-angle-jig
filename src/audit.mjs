@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { DESIGN, mechanicalMeasurements, projectionLength } from './geometry.mjs';
+import { DESIGN, createAssemblyParts, createWedgeTravelSweep, mechanicalMeasurements, projectionLength } from './geometry.mjs';
+import { analyzePreparedPair, prepareMesh } from './collision.mjs';
 import { parseBinarySTL } from './stl.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -127,6 +128,53 @@ function addCheck(checks, id, pass, detail) {
   checks.push({ id, pass: Boolean(pass), detail });
 }
 
+function pairPass(result, minimumClearance) {
+  return !result.interferes && result.minDistance >= minimumClearance;
+}
+
+function pairDetail(result, minimumClearance) {
+  if (result.interferes) return `${result.reason}; witness=${JSON.stringify(result.witness)}`;
+  return `minimum separation ${result.minDistance.toFixed(3)} mm >= ${minimumClearance.toFixed(3)} mm across ${result.evaluatedPairs} evaluated triangle pairs`;
+}
+
+export function auditAssemblyInterference(design = DESIGN) {
+  const assembly = createAssemblyParts(design);
+  // The stop block is spaced for visualization only; the mechanical assembly
+  // checks are limited to the carriage, roller, and wedge.
+  const names = ['honeset_carriage_body', 'honeset_wide_roller', 'honeset_clamp_wedge'];
+  const prepared = Object.fromEntries(names.map((name) => [name, prepareMesh(assembly[name].mesh)]));
+  const pairs = [];
+  for (let i = 0; i < names.length; i++) {
+    for (let j = i + 1; j < names.length; j++) {
+      const first = names[i];
+      const second = names[j];
+      pairs.push({
+        id: `assembly:${first}/${second}`,
+        pose: 'assembled',
+        first,
+        second,
+        ...analyzePreparedPair(prepared[first], prepared[second])
+      });
+    }
+  }
+
+  const sweep = prepareMesh(createWedgeTravelSweep(design).mesh);
+  for (const other of ['honeset_carriage_body', 'honeset_wide_roller']) {
+    pairs.push({
+      id: `assembly-travel:honeset_clamp_wedge_sweep/${other}`,
+      pose: 'full-wedge-yz-travel-sweep',
+      first: 'honeset_clamp_wedge_sweep',
+      second: other,
+      ...analyzePreparedPair(sweep, prepared[other])
+    });
+  }
+  return {
+    minimumClearance: design.limits.minClearance,
+    ok: pairs.every((result) => pairPass(result, design.limits.minClearance)),
+    pairs
+  };
+}
+
 export function auditProject(stlDirectory = defaultStlDir, options = {}) {
   const checks = [];
   const manifestPath = path.join(stlDirectory, 'design-manifest.json');
@@ -159,6 +207,17 @@ export function auditProject(stlDirectory = defaultStlDir, options = {}) {
   for (const [name, value] of Object.entries(measurements.walls)) {
     addCheck(checks, `wall:${name}`, value >= DESIGN.limits.minStructuralWall, `${value.toFixed(3)} mm >= ${DESIGN.limits.minStructuralWall} mm`);
   }
+
+  const assemblyInterference = auditAssemblyInterference(DESIGN);
+  for (const result of assemblyInterference.pairs) {
+    addCheck(
+      checks,
+      result.id,
+      pairPass(result, DESIGN.limits.minClearance),
+      pairDetail(result, DESIGN.limits.minClearance)
+    );
+  }
+
   addCheck(checks, 'blade-range:minimum', measurements.bladeSupport.centeringExitWidth <= DESIGN.blade.minWidth && measurements.bladeSupport.bedWidth >= DESIGN.blade.minWidth, `${DESIGN.blade.minWidth} mm blade is inside centering range`);
   addCheck(checks, 'blade-range:maximum', measurements.bladeSupport.centeringEntryWidth >= DESIGN.blade.maxWidth && measurements.bladeSupport.bedWidth >= DESIGN.blade.maxWidth, `${DESIGN.blade.maxWidth} mm blade is inside centering range`);
   addCheck(checks, 'manifest:units', manifest.units === 'mm', `units=${manifest.units}`);
@@ -185,6 +244,7 @@ export function auditProject(stlDirectory = defaultStlDir, options = {}) {
     meshViolations: meshAudits.reduce((sum, audit) => sum + audit.violations.length, 0),
     totals,
     meshAudits,
+    assemblyInterference,
     checks
   };
 }

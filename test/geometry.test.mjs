@@ -52,9 +52,20 @@ test('centering geometry supports the complete 12-50mm blade range', () => {
   const m = mechanicalMeasurements().bladeSupport;
   assert.equal(m.minWidth, 12);
   assert.equal(m.maxWidth, 50);
+  assert.equal(m.minThickness, 1);
+  assert.equal(m.maxThickness, 6);
   assert.ok(m.centeringEntryWidth >= 50);
   assert.ok(m.centeringExitWidth <= 12);
   assert.ok(m.bedWidth >= 50);
+});
+
+test('narrow central wedge is narrower than the tightest centering-rib throat', () => {
+  const m = mechanicalMeasurements();
+  assert.equal(DESIGN.wedge.width, 11);
+  assert.equal(m.bladeSupport.centeringExitWidth, 12);
+  assert.ok(m.clearances.wedgeCenteringRibClearance >= DESIGN.limits.minClearance);
+  assert.ok(m.clearances.wedgeLowestFrontBraceClearance >= DESIGN.limits.minClearance);
+  assert.ok(m.clearances.wedgeLowestBedClearance >= DESIGN.blade.minThickness);
 });
 
 test('roller geometry uses the documented reference height', () => {

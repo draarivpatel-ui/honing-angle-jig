@@ -13,6 +13,7 @@
     "blade": {
       "minWidth": 12,
       "maxWidth": 50,
+      "minThickness": 1,
       "maxThickness": 6
     },
     "limits": {
@@ -45,10 +46,11 @@
       "trunnionRadius": 4,
       "trunnionHalfLength": 2.5,
       "cavityXMin": 31,
-      "cavityXMax": 35.35,
-      "cavityYMin": 43.55,
-      "cavityYMax": 52.45,
-      "cavityFloorTopZ": 5.64
+      "cavityXMax": 35.6,
+      "cavityYMin": 43.4,
+      "cavityYMax": 52.6,
+      "cavityFloorTopZ": 5.5,
+      "frontBraceTopZ": 12
     },
     "roller": {
       "radius": 10,
@@ -58,12 +60,18 @@
       "segments": 48
     },
     "wedge": {
-      "width": 61.3,
+      "width": 11,
       "yMin": 8,
       "yMax": 34,
       "frontBottomZ": 15,
       "rearBottomZ": 18.2,
-      "topZ": 21
+      "topZ": 21,
+      "travel": {
+        "yMin": -4,
+        "yMax": 3,
+        "zMin": -2,
+        "zMax": 3
+      }
     }
   },
   "measurements": {
@@ -82,16 +90,19 @@
       }
     ],
     "clearances": {
-      "wedgeSideClearance": 0.3500000000000014,
+      "wedgeCenteringRibClearance": 0.5,
+      "wedgeLowestFrontBraceClearance": 1,
+      "wedgeLowestBedClearance": 1,
+      "wedgeRearTravelRollerClearance": 1,
       "rollerSideClearance": 1,
-      "trunnionEndClearance": 0.3500000000000014,
-      "trunnionYRadialClearance": 0.45000000000000284,
-      "trunnionBottomClearance": 0.3600000000000003
+      "trunnionEndClearance": 0.6000000000000014,
+      "trunnionYRadialClearance": 0.6000000000000014,
+      "trunnionBottomClearance": 0.5
     },
     "walls": {
       "stopBaseThickness": 6,
       "carriageBedThickness": 2.5,
-      "carriagePocketFloorThickness": 2.6399999999999997,
+      "carriagePocketFloorThickness": 2.5,
       "wedgeMinimumThickness": 2.8000000000000007,
       "centeringRibNominalWidth": 4
     },
@@ -100,7 +111,9 @@
       "centeringEntryWidth": 51,
       "centeringExitWidth": 12,
       "minWidth": 12,
-      "maxWidth": 50
+      "maxWidth": 50,
+      "minThickness": 1,
+      "maxThickness": 6
     }
   },
   "parts": {
@@ -130,9 +143,9 @@
     },
     "honeset_carriage_body": {
       "filename": "honeset_carriage_body.stl",
-      "triangles": 3440,
-      "vertices": 1722,
-      "positiveVolumeMm3": 39055.18520000008,
+      "triangles": 3216,
+      "vertices": 1610,
+      "positiveVolumeMm3": 37110.96000000006,
       "bounds": {
         "min": [
           0,
@@ -150,7 +163,7 @@
           21
         ]
       },
-      "sha256": "639c82d9c11275b547d9600c607af944038c0d7da8614e3fdc88be05b25e3b02"
+      "sha256": "ec75e5c74817cf0db49b46f2fff12fe5b3f3136e68b051561f78745d02e3aca7"
     },
     "honeset_wide_roller": {
       "filename": "honeset_wide_roller.stl",
@@ -180,7 +193,7 @@
       "filename": "honeset_clamp_wedge.stl",
       "triangles": 12,
       "vertices": 8,
-      "positiveVolumeMm3": 7012.720000000001,
+      "positiveVolumeMm3": 1258.4,
       "bounds": {
         "min": [
           0,
@@ -188,17 +201,17 @@
           0
         ],
         "max": [
-          61.3,
+          11,
           26,
           6
         ],
         "size": [
-          61.3,
+          11,
           26,
           6
         ]
       },
-      "sha256": "510bdc2e44defa201de6d72ab1ef59923d63fa77fc48a57f6fd62f16a1d365ca"
+      "sha256": "e47bef9367ecb2c665cbe0a8c8f0db828042c7bee2c20697c0cf32c2940232ab"
     }
   }
 }

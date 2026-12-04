@@ -20,6 +20,8 @@ bed_limit_y = 180;
 // Blade capacity.
 blade_min_width = 12;
 blade_max_width = 50;
+blade_min_thickness = 1;
+blade_max_thickness = 6;
 
 // Roller and bearing dimensions.
 roller_radius = 10;
@@ -28,8 +30,11 @@ trunnion_radius = 4;
 trunnion_length = 5;
 bearing_y = 48;
 bearing_z = 10;
-bearing_cavity_y_radius = trunnion_radius + 0.45;
-bearing_cavity_floor_z = bearing_z - trunnion_radius - 0.36;
+bearing_radial_clearance = 0.6;
+bearing_bottom_clearance = 0.5;
+bearing_end_clearance = 0.6;
+bearing_cavity_y_radius = trunnion_radius + bearing_radial_clearance;
+bearing_cavity_floor_z = bearing_z - trunnion_radius - bearing_bottom_clearance;
 
 // Carriage dimensions.
 rail_inner_x = 31;
@@ -37,10 +42,15 @@ rail_outer_x = 44;
 rail_bottom_z = 3;
 rail_top_z = 24;
 bed_width = 60;
-bearing_cavity_x_length = roller_width / 2 + trunnion_length + minimum_clearance - rail_inner_x;
+bearing_cavity_x_length = roller_width / 2 + trunnion_length + bearing_end_clearance - rail_inner_x;
 bed_top_z = roller_height;
 bed_thickness = 2.5;
-wedge_width = 2 * rail_inner_x - 2 * minimum_clearance;
+front_brace_top_z = 12;
+wedge_width = 11;
+wedge_travel_forward = 4;
+wedge_travel_rearward = 3;
+wedge_vertical_drop = 2;
+wedge_vertical_rise = 3;
 
 function projection_length(angle_deg) = roller_height / sin(angle_deg);
 
@@ -84,18 +94,18 @@ module carriage_body() {
       translate([-bed_width / 2, 6, bed_top_z - bed_thickness])
         cube([bed_width, 30, bed_thickness]);
       // Front cross-bracing; rear corner blocks stop clear of the roller sweep.
-      translate([-44, 0, 3]) cube([88, 8, 12]);
+      translate([-44, 0, 3]) cube([88, 8, front_brace_top_z - 3]);
       translate([-44, 52, 3]) cube([4, 6, 12]);
       translate([40, 52, 3]) cube([4, 6, 12]);
-      // Tall side cheeks; the wedge slides in the 62 mm channel between them.
+      // Tall side cheeks; the narrow central wedge stays clear of the ribs and has no side guide.
       for (side = [-1, 1])
         translate([side == 1 ? rail_inner_x : -rail_outer_x, 4, rail_bottom_z])
           cube([rail_outer_x - rail_inner_x, 52, rail_top_z - rail_bottom_z]);
       centering_rib(1);
       centering_rib(-1);
     }
-    // Open-top trunnion bearing pockets, 0.35 mm end clearance and
-    // >=0.35 mm running clearance in the supported directions.
+    // Open-top trunnion bearing pockets, 0.6 mm end clearance and
+    // at least 0.5 mm running clearance in the supported directions.
     for (side = [-1, 1])
       translate([
         side == 1 ? rail_inner_x : -(rail_inner_x + bearing_cavity_x_length),
