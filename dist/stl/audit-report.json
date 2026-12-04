@@ -1,0 +1,347 @@
+{
+  "schema": "honeset25-30-audit/v1",
+  "ok": true,
+  "partsAudited": 4,
+  "checksTotal": 40,
+  "checksPassed": 40,
+  "checksFailed": 0,
+  "meshViolations": 0,
+  "totals": {
+    "triangles": 6108,
+    "edges": 9162,
+    "components": 4,
+    "volumeMm3": 115882.32667151545
+  },
+  "meshAudits": [
+    {
+      "name": "honeset_angle_stop_block",
+      "violations": [],
+      "metrics": {
+        "volume": 40658.52355957031,
+        "bounds": {
+          "min": [
+            0,
+            0,
+            0
+          ],
+          "max": [
+            78,
+            38,
+            18
+          ],
+          "size": [
+            78,
+            38,
+            18
+          ]
+        },
+        "degenerate": 0,
+        "nonFinite": 0,
+        "normalMismatch": 0,
+        "edgeCount": 150,
+        "nonManifoldEdges": 0,
+        "inconsistentOrientedEdges": 0,
+        "triangles": 100,
+        "components": 1
+      }
+    },
+    {
+      "name": "honeset_carriage_body",
+      "violations": [],
+      "metrics": {
+        "volume": 44528.41148765394,
+        "bounds": {
+          "min": [
+            0,
+            0,
+            0
+          ],
+          "max": [
+            88,
+            58,
+            21
+          ],
+          "size": [
+            88,
+            58,
+            21
+          ]
+        },
+        "degenerate": 0,
+        "nonFinite": 0,
+        "normalMismatch": 0,
+        "edgeCount": 8130,
+        "nonManifoldEdges": 0,
+        "inconsistentOrientedEdges": 0,
+        "triangles": 5420,
+        "components": 1
+      }
+    },
+    {
+      "name": "honeset_wide_roller",
+      "violations": [],
+      "metrics": {
+        "volume": 23682.671749570625,
+        "bounds": {
+          "min": [
+            0,
+            0,
+            0
+          ],
+          "max": [
+            84,
+            20,
+            20
+          ],
+          "size": [
+            84,
+            20,
+            20
+          ]
+        },
+        "degenerate": 0,
+        "nonFinite": 0,
+        "normalMismatch": 0,
+        "edgeCount": 864,
+        "nonManifoldEdges": 0,
+        "inconsistentOrientedEdges": 0,
+        "triangles": 576,
+        "components": 1
+      }
+    },
+    {
+      "name": "honeset_clamp_wedge",
+      "violations": [],
+      "metrics": {
+        "volume": 7012.719874720575,
+        "bounds": {
+          "min": [
+            0,
+            0,
+            0
+          ],
+          "max": [
+            61.29999923706055,
+            26,
+            6
+          ],
+          "size": [
+            61.29999923706055,
+            26,
+            6
+          ]
+        },
+        "degenerate": 0,
+        "nonFinite": 0,
+        "normalMismatch": 0,
+        "edgeCount": 18,
+        "nonManifoldEdges": 0,
+        "inconsistentOrientedEdges": 0,
+        "triangles": 12,
+        "components": 1
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "honeset_angle_stop_block:watertight-manifold",
+      "pass": true,
+      "detail": "150 undirected edges, zero topology defects"
+    },
+    {
+      "id": "honeset_angle_stop_block:positive-volume",
+      "pass": true,
+      "detail": "40658.524 mm^3"
+    },
+    {
+      "id": "honeset_angle_stop_block:single-shell",
+      "pass": true,
+      "detail": "1 connected shell(s)"
+    },
+    {
+      "id": "honeset_angle_stop_block:manifest-sha256",
+      "pass": true,
+      "detail": "c6cf104fc402e71c00c56afe5be2d43977669ffa9dd2b3a48a5ca83e98a830b9"
+    },
+    {
+      "id": "honeset_angle_stop_block:bed-fit-x",
+      "pass": true,
+      "detail": "78.000 mm <= 180 mm"
+    },
+    {
+      "id": "honeset_angle_stop_block:bed-fit-y",
+      "pass": true,
+      "detail": "38.000 mm <= 180 mm"
+    },
+    {
+      "id": "honeset_carriage_body:watertight-manifold",
+      "pass": true,
+      "detail": "8130 undirected edges, zero topology defects"
+    },
+    {
+      "id": "honeset_carriage_body:positive-volume",
+      "pass": true,
+      "detail": "44528.411 mm^3"
+    },
+    {
+      "id": "honeset_carriage_body:single-shell",
+      "pass": true,
+      "detail": "1 connected shell(s)"
+    },
+    {
+      "id": "honeset_carriage_body:manifest-sha256",
+      "pass": true,
+      "detail": "72306c8ef9a36fb0382f30511e1dca91c7c89335f851a5e1cb39f46b6793b4af"
+    },
+    {
+      "id": "honeset_carriage_body:bed-fit-x",
+      "pass": true,
+      "detail": "88.000 mm <= 180 mm"
+    },
+    {
+      "id": "honeset_carriage_body:bed-fit-y",
+      "pass": true,
+      "detail": "58.000 mm <= 180 mm"
+    },
+    {
+      "id": "honeset_wide_roller:watertight-manifold",
+      "pass": true,
+      "detail": "864 undirected edges, zero topology defects"
+    },
+    {
+      "id": "honeset_wide_roller:positive-volume",
+      "pass": true,
+      "detail": "23682.672 mm^3"
+    },
+    {
+      "id": "honeset_wide_roller:single-shell",
+      "pass": true,
+      "detail": "1 connected shell(s)"
+    },
+    {
+      "id": "honeset_wide_roller:manifest-sha256",
+      "pass": true,
+      "detail": "14eb7367ea3795a1de0f31531dd1b208ae1e88474f51aec3f6a53401dec8e651"
+    },
+    {
+      "id": "honeset_wide_roller:bed-fit-x",
+      "pass": true,
+      "detail": "84.000 mm <= 180 mm"
+    },
+    {
+      "id": "honeset_wide_roller:bed-fit-y",
+      "pass": true,
+      "detail": "20.000 mm <= 180 mm"
+    },
+    {
+      "id": "honeset_clamp_wedge:watertight-manifold",
+      "pass": true,
+      "detail": "18 undirected edges, zero topology defects"
+    },
+    {
+      "id": "honeset_clamp_wedge:positive-volume",
+      "pass": true,
+      "detail": "7012.720 mm^3"
+    },
+    {
+      "id": "honeset_clamp_wedge:single-shell",
+      "pass": true,
+      "detail": "1 connected shell(s)"
+    },
+    {
+      "id": "honeset_clamp_wedge:manifest-sha256",
+      "pass": true,
+      "detail": "510bdc2e44defa201de6d72ab1ef59923d63fa77fc48a57f6fd62f16a1d365ca"
+    },
+    {
+      "id": "honeset_clamp_wedge:bed-fit-x",
+      "pass": true,
+      "detail": "61.300 mm <= 180 mm"
+    },
+    {
+      "id": "honeset_clamp_wedge:bed-fit-y",
+      "pass": true,
+      "detail": "26.000 mm <= 180 mm"
+    },
+    {
+      "id": "angle-25:projection-equation",
+      "pass": true,
+      "detail": "L=28.394418998 mm from 12/sin(25°)"
+    },
+    {
+      "id": "angle-30:projection-equation",
+      "pass": true,
+      "detail": "L=24.000000000 mm from 12/sin(30°)"
+    },
+    {
+      "id": "angle-35:projection-equation",
+      "pass": true,
+      "detail": "L=20.921361547 mm from 12/sin(35°)"
+    },
+    {
+      "id": "clearance:wedgeSideClearance",
+      "pass": true,
+      "detail": "0.350 mm >= 0.35 mm"
+    },
+    {
+      "id": "clearance:trunnionEndClearance",
+      "pass": true,
+      "detail": "0.350 mm >= 0.35 mm"
+    },
+    {
+      "id": "clearance:trunnionYRadialClearance",
+      "pass": true,
+      "detail": "0.450 mm >= 0.35 mm"
+    },
+    {
+      "id": "clearance:trunnionBottomClearance",
+      "pass": true,
+      "detail": "0.360 mm >= 0.35 mm"
+    },
+    {
+      "id": "wall:stopBaseThickness",
+      "pass": true,
+      "detail": "6.000 mm >= 2.4 mm"
+    },
+    {
+      "id": "wall:carriageBedThickness",
+      "pass": true,
+      "detail": "2.500 mm >= 2.4 mm"
+    },
+    {
+      "id": "wall:carriagePocketFloorThickness",
+      "pass": true,
+      "detail": "2.640 mm >= 2.4 mm"
+    },
+    {
+      "id": "wall:wedgeMinimumThickness",
+      "pass": true,
+      "detail": "2.800 mm >= 2.4 mm"
+    },
+    {
+      "id": "wall:centeringRibNominalWidth",
+      "pass": true,
+      "detail": "4.000 mm >= 2.4 mm"
+    },
+    {
+      "id": "blade-range:minimum",
+      "pass": true,
+      "detail": "12 mm blade is inside centering range"
+    },
+    {
+      "id": "blade-range:maximum",
+      "pass": true,
+      "detail": "50 mm blade is inside centering range"
+    },
+    {
+      "id": "manifest:units",
+      "pass": true,
+      "detail": "units=mm"
+    },
+    {
+      "id": "manifest:no-hardcoded-local-paths",
+      "pass": true,
+      "detail": "manifest stores relative filenames only"
+    }
+  ]
+}

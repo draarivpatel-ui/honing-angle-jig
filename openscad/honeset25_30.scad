@@ -1,0 +1,168 @@
+// HoneSet 25/30 - zero-hardware printable chisel and plane-iron honing jig.
+// Units: millimetres. OpenSCAD 2021.01 or newer.
+// Select part = "stop", "carriage", "roller", "wedge", or "assembly".
+
+part = "assembly"; // ["stop", "carriage", "roller", "wedge", "assembly"]
+
+// Primary calibration parameter: vertical height of the clamped blade reference
+// plane above the stone/roller contact plane. Projection L = roller_height / sin(theta).
+roller_height = 12.0;
+primary_angle = 25.0;
+micro_angle = 30.0;
+steep_angle = 35.0;
+
+// Print/design rules. Do not reduce these for a 0.4 mm nozzle FDM print.
+minimum_clearance = 0.35;
+minimum_wall = 2.4;
+bed_limit_x = 180;
+bed_limit_y = 180;
+
+// Blade capacity.
+blade_min_width = 12;
+blade_max_width = 50;
+
+// Roller and bearing dimensions.
+roller_radius = 10;
+roller_width = 74;
+trunnion_radius = 4;
+trunnion_length = 5;
+bearing_y = 48;
+bearing_z = 10;
+bearing_cavity_y_radius = trunnion_radius + 0.45;
+bearing_cavity_floor_z = bearing_z - trunnion_radius - 0.36;
+bearing_cavity_x_length = trunnion_length + 2 * minimum_clearance;
+
+// Carriage dimensions.
+rail_inner_x = 31;
+rail_outer_x = 44;
+rail_bottom_z = 3;
+rail_top_z = 24;
+bed_width = 60;
+bed_top_z = roller_height;
+bed_thickness = 2.5;
+wedge_width = 2 * rail_inner_x - 2 * minimum_clearance;
+
+function projection_length(angle_deg) = roller_height / sin(angle_deg);
+
+module stop_lane(x0, width, length) {
+  cube([width, length, 12]);
+}
+
+module angle_label(txt, x) {
+  translate([x, 34.5, 6])
+    linear_extrude(height = 0.6)
+      text(txt, size = 5, halign = "center", valign = "center");
+}
+
+module angle_stop_block() {
+  lane = 26;
+  angles = [primary_angle, micro_angle, steep_angle];
+  labels = ["25", "30", "35"];
+  color("#d8c7a5") union() {
+    cube([78, 38, 6]);
+    for (i = [0:2])
+      translate([-39 + i * lane, 0, 6])
+        stop_lane(0, lane, projection_length(angles[i]));
+    for (i = [0:2])
+      angle_label(labels[i], -26 + i * lane);
+  }
+}
+
+module centering_rib(side = 1) {
+  // Eight overlapping stepped ribs approximate the 51 mm-to-12 mm centering funnel.
+  for (i = [0:7]) {
+    y0 = 8 + i * 4;
+    inner_abs = 25.5 - i * (19.5 / 7);
+    translate([side == 1 ? inner_abs : -inner_abs - 4, y0, bed_top_z - 0.1])
+      cube([4, 4, 2.3]);
+  }
+}
+module carriage_body() {
+  color("#74a7a0") difference() {
+    union() {
+      // Blade support plate. Its top is the roller_height reference plane.
+      translate([-bed_width / 2, 6, bed_top_z - bed_thickness])
+        cube([bed_width, 36, bed_thickness]);
+      // Front and rear cross-bracing.
+      translate([-44, 0, 3]) cube([88, 8, 12]);
+      translate([-44, 52, 3]) cube([88, 6, 12]);
+      // Tall side cheeks; the wedge slides in the 62 mm channel between them.
+      for (side = [-1, 1])
+        translate([side == 1 ? rail_inner_x : -rail_outer_x, 4, rail_bottom_z])
+          cube([rail_outer_x - rail_inner_x, 52, rail_top_z - rail_bottom_z]);
+      centering_rib(1);
+      centering_rib(-1);
+    }
+    // Open-top trunnion bearing pockets, 0.35 mm end clearance and
+    // >=0.35 mm running clearance in the supported directions.
+    for (side = [-1, 1])
+      translate([
+        side == 1 ? 36.65 : -42.35,
+        bearing_y - bearing_cavity_y_radius,
+        bearing_cavity_floor_z
+      ])
+        cube([
+          bearing_cavity_x_length,
+          2 * bearing_cavity_y_radius,
+          rail_top_z - bearing_cavity_floor_z + 1
+        ]);
+  }
+}
+
+module wide_roller() {
+  color("#5b6770") union() {
+    rotate([0, 90, 0])
+      cylinder(h = roller_width, r = roller_radius, center = true, $fn = 96);
+    for (side = [-1, 1])
+      translate([side * (roller_width / 2 + trunnion_length / 2), 0, 0])
+        rotate([0, 90, 0])
+          cylinder(h = trunnion_length, r = trunnion_radius, center = true, $fn = 64);
+  }
+}
+
+module yz_prism(points_yz, width) {
+  n = len(points_yz);
+  // The generated STL uses this same convex-profile construction. This module
+  // is intentionally simple so the wedge remains fully parametric.
+  polyhedron(
+    points = [
+      for (x = [-width / 2, width / 2])
+        for (p = points_yz) [x, p[0], p[1]]
+    ],
+    faces = [
+      [0, 1, 2, 3],
+      [7, 6, 5, 4],
+      [0, 4, 5, 1],
+      [1, 5, 6, 2],
+      [2, 6, 7, 3],
+      [3, 7, 4, 0]
+    ],
+    convexity = 2
+  );
+}
+
+module clamp_wedge() {
+  color("#c57f50")
+    yz_prism([[8, 15], [34, 18.2], [34, 21], [8, 21]], wedge_width);
+}
+
+module assembled() {
+  translate([0, 70, 0]) angle_stop_block();
+  carriage_body();
+  translate([0, bearing_y, bearing_z]) wide_roller();
+  clamp_wedge();
+}
+
+if (part == "stop") angle_stop_block();
+else if (part == "carriage") carriage_body();
+else if (part == "roller") translate([0, bearing_y, bearing_z]) wide_roller();
+else if (part == "wedge") clamp_wedge();
+else assembled();
+
+echo("25 deg projection", projection_length(primary_angle));
+echo("30 deg projection", projection_length(micro_angle));
+echo("35 deg projection", projection_length(steep_angle));
+echo("wedge width", wedge_width);
+
+
+

@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const scad = fs.readFileSync(path.join(root, 'openscad', 'honeset25_30.scad'), 'utf8');
+
+test('calculator is fully offline and has no external runtime assets', () => {
+  assert.doesNotMatch(html, /https?:\/\//i);
+  assert.doesNotMatch(html, /<script[^>]+src\s*=/i);
+  assert.doesNotMatch(html, /<link[^>]+href\s*=/i);
+  assert.doesNotMatch(html, /fetch\s*\(|XMLHttpRequest|import\s*\(/i);
+});
+
+test('calculator contains required formula, presets, capacity checks, and diagram', () => {
+  assert.match(html, /L = h \/ sin\(θ\)/);
+  for (const angle of ['25', '30', '35']) assert.match(html, new RegExp(`data-angle="${angle}"`));
+  assert.match(html, /12–50 mm/);
+  assert.match(html, /<svg id="diagram"/);
+});
+
+test('OpenSCAD source is parametric, self-contained, and uses the exact projection equation', () => {
+  assert.match(scad, /function projection_length\(angle_deg\) = roller_height \/ sin\(angle_deg\);/);
+  assert.match(scad, /roller_height = 12\.0;/);
+  assert.match(scad, /minimum_clearance = 0\.35;/);
+  assert.match(scad, /minimum_wall = 2\.4;/);
+  assert.match(scad, /blade_min_width = 12;/);
+  assert.match(scad, /blade_max_width = 50;/);
+  assert.doesNotMatch(scad, /^\s*(use|include)\s*</m);
+});
+
+test('OpenSCAD exposes every printable part selector', () => {
+  for (const part of ['stop', 'carriage', 'roller', 'wedge', 'assembly']) {
+    assert.match(scad, new RegExp(`"${part}"`));
+  }
+});

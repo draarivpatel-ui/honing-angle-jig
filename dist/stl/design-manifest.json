@@ -1,0 +1,203 @@
+{
+  "schema": "honeset25-30-manifest/v1",
+  "generatedBy": "pure Node.js parametric mesh generator",
+  "units": "mm",
+  "design": {
+    "name": "HoneSet 25/30",
+    "rollerHeight": 12,
+    "anglesDeg": [
+      25,
+      30,
+      35
+    ],
+    "blade": {
+      "minWidth": 12,
+      "maxWidth": 50,
+      "maxThickness": 6
+    },
+    "limits": {
+      "minClearance": 0.35,
+      "minStructuralWall": 2.4,
+      "bedX": 180,
+      "bedY": 180
+    },
+    "stop": {
+      "width": 78,
+      "baseDepth": 38,
+      "baseThickness": 6,
+      "riserHeight": 12,
+      "laneWidth": 26
+    },
+    "carriage": {
+      "width": 88,
+      "depth": 58,
+      "railInnerX": 31,
+      "railOuterX": 44,
+      "railBottomZ": 3,
+      "railTopZ": 24,
+      "bedWidth": 60,
+      "bedYMin": 6,
+      "bedYMax": 42,
+      "bedZMin": 9.5,
+      "bedTopZ": 12,
+      "bearingY": 48,
+      "bearingZ": 10,
+      "trunnionRadius": 4,
+      "trunnionHalfLength": 2.5,
+      "cavityXMin": 36.65,
+      "cavityXMax": 42.35,
+      "cavityYMin": 43.55,
+      "cavityYMax": 52.45,
+      "cavityFloorTopZ": 5.64
+    },
+    "roller": {
+      "radius": 10,
+      "width": 74,
+      "trunnionRadius": 4,
+      "trunnionLength": 5,
+      "segments": 48
+    },
+    "wedge": {
+      "width": 61.3,
+      "yMin": 8,
+      "yMax": 34,
+      "frontBottomZ": 15,
+      "rearBottomZ": 18.2,
+      "topZ": 21
+    }
+  },
+  "measurements": {
+    "projectionLengths": [
+      {
+        "angleDeg": 25,
+        "length": 28.39441899782998
+      },
+      {
+        "angleDeg": 30,
+        "length": 24.000000000000004
+      },
+      {
+        "angleDeg": 35,
+        "length": 20.921361547453177
+      }
+    ],
+    "clearances": {
+      "wedgeSideClearance": 0.3500000000000014,
+      "trunnionEndClearance": 0.3500000000000014,
+      "trunnionYRadialClearance": 0.45000000000000284,
+      "trunnionBottomClearance": 0.3600000000000003
+    },
+    "walls": {
+      "stopBaseThickness": 6,
+      "carriageBedThickness": 2.5,
+      "carriagePocketFloorThickness": 2.6399999999999997,
+      "wedgeMinimumThickness": 2.8000000000000007,
+      "centeringRibNominalWidth": 4
+    },
+    "bladeSupport": {
+      "bedWidth": 60,
+      "centeringEntryWidth": 51,
+      "centeringExitWidth": 12,
+      "minWidth": 12,
+      "maxWidth": 50
+    }
+  },
+  "parts": {
+    "honeset_angle_stop_block": {
+      "filename": "honeset_angle_stop_block.stl",
+      "triangles": 100,
+      "vertices": 52,
+      "positiveVolumeMm3": 40658.52353012835,
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          78,
+          38,
+          18
+        ],
+        "size": [
+          78,
+          38,
+          18
+        ]
+      },
+      "sha256": "c6cf104fc402e71c00c56afe5be2d43977669ffa9dd2b3a48a5ca83e98a830b9"
+    },
+    "honeset_carriage_body": {
+      "filename": "honeset_carriage_body.stl",
+      "triangles": 5420,
+      "vertices": 2710,
+      "positiveVolumeMm3": 44528.4112000002,
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          88,
+          58,
+          21
+        ],
+        "size": [
+          88,
+          58,
+          21
+        ]
+      },
+      "sha256": "72306c8ef9a36fb0382f30511e1dca91c7c89335f851a5e1cb39f46b6793b4af"
+    },
+    "honeset_wide_roller": {
+      "filename": "honeset_wide_roller.stl",
+      "triangles": 576,
+      "vertices": 290,
+      "positiveVolumeMm3": 23682.672316406097,
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          84,
+          20,
+          20
+        ],
+        "size": [
+          84,
+          20,
+          20
+        ]
+      },
+      "sha256": "14eb7367ea3795a1de0f31531dd1b208ae1e88474f51aec3f6a53401dec8e651"
+    },
+    "honeset_clamp_wedge": {
+      "filename": "honeset_clamp_wedge.stl",
+      "triangles": 12,
+      "vertices": 8,
+      "positiveVolumeMm3": 7012.720000000001,
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          61.3,
+          26,
+          6
+        ],
+        "size": [
+          61.3,
+          26,
+          6
+        ]
+      },
+      "sha256": "510bdc2e44defa201de6d72ab1ef59923d63fa77fc48a57f6fd62f16a1d365ca"
+    }
+  }
+}

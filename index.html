@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HoneSet 25/30 Bevel Projection Calculator</title>
+<style>
+:root{color-scheme:light dark;--ink:#18211f;--muted:#5b6864;--panel:#f4f0e7;--line:#77857f;--accent:#236d63;--accent2:#b9632d;--bad:#9d2f2f;--ok:#236d35}
+@media(prefers-color-scheme:dark){:root{--ink:#e8efec;--muted:#aeb9b4;--panel:#17211f;--line:#65746f;--accent:#75c9ba;--accent2:#e39a62;--bad:#ff8b8b;--ok:#8bd89a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(135deg,#dce8e2,#f7efe1)}main{max-width:1120px;margin:auto;padding:28px}h1{margin:.1em 0;font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.04em}h2{margin-top:0}.grid{display:grid;grid-template-columns:minmax(280px,390px) 1fr;gap:20px}.card{background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 32px #0002}label{display:block;font-weight:650;margin-top:14px}input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:transparent}.buttons{display:flex;gap:8px;margin:10px 0 2px}button{flex:1;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-weight:700;color:var(--ink);background:transparent;cursor:pointer}button.active{background:var(--accent);color:#fff;border-color:var(--accent)}output,.value{font-variant-numeric:tabular-nums}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.result{padding:12px;border-radius:12px;background:#0001;border:1px solid #fff3}.result strong{display:block;font-size:1.55rem;color:var(--accent)}.note{color:var(--muted);font-size:.94rem}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}svg{width:100%;height:auto;display:block}.dimension{stroke:var(--accent2);stroke-width:1.5;fill:none;marker-start:url(#arrow);marker-end:url(#arrow)}.blade{fill:#aab7bd;stroke:#4c5b60}.stone{fill:#777;stroke:#444}.roller{fill:#586970;stroke:#263238;stroke-width:2}.guide{fill:#6aa69d;opacity:.82;stroke:#28524c}.centerline{stroke:var(--accent2);stroke-dasharray:5 4;stroke-width:1.5}.txt{fill:var(--ink);font:12px system-ui}.small{font-size:.86rem}.equation{font:600 1.08rem ui-monospace,SFMono-Regular,Consolas,monospace;background:#0002;padding:10px;border-radius:10px}@media(max-width:800px){.grid{grid-template-columns:1fr}.results{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="note">Offline, zero-dependency workshop calculator</p>
+<h1>HoneSet 25/30</h1>
+<p>Calculate chisel and plane-iron projection for a honing carriage. The jig geometry uses the exact right-triangle relation <strong>L = h / sin(θ)</strong>, where <strong>h</strong> is the height of the blade reference plane above the stone contact plane.</p>
+</header>
+<section class="grid">
+<div class="card">
+<h2>Inputs</h2>
+<label for="height">Roller/reference height h (mm)</label>
+<input id="height" type="number" min="1" max="40" step="0.01" value="12">
+<label for="angle">Custom angle θ (degrees)</label>
+<input id="angle" type="number" min="5" max="60" step="0.01" value="25">
+<div class="buttons" aria-label="angle presets">
+<button type="button" data-angle="25" class="active">25°</button>
+<button type="button" data-angle="30">30°</button>
+<button type="button" data-angle="35">35°</button>
+</div>
+<label for="bladeWidth">Blade width (mm)</label>
+<input id="bladeWidth" type="number" min="1" max="100" step="0.1" value="38">
+<label for="bladeThickness">Blade thickness (mm)</label>
+<input id="bladeThickness" type="number" min="0.5" max="12" step="0.1" value="4">
+<h2 style="margin-top:22px">Result</h2>
+<p class="equation">L = <span id="hOut">12.000</span> / sin(<span id="aOut">25.00</span>°) = <strong id="customLength">28.395</strong> mm</p>
+<div class="results">
+<div class="result">25° primary<strong id="l25">28.395 mm</strong></div>
+<div class="result">30° micro<strong id="l30">24.000 mm</strong></div>
+<div class="result">35° steep<strong id="l35">20.918 mm</strong></div>
+</div>
+<p id="capacity" class="ok">Blade width is within the 12–50 mm printed carriage range.</p>
+<p id="thick" class="ok">Blade thickness is within the 6 mm nominal clamp envelope.</p>
+<p class="note">Measure projection from the front registration plane of the carriage to the cutting edge. Re-measure after the first honing pass; abrasive wear and blade thickness tolerances can shift the effective angle slightly.</p>
+</div>
+<div class="card">
+<h2>Geometry diagram</h2>
+<svg id="diagram" viewBox="0 0 640 410" role="img" aria-labelledby="svgTitle svgDesc">
+<title id="svgTitle">Honing projection geometry</title>
+<desc id="svgDesc">Side view of a honing guide showing roller height, bevel angle, and blade projection length.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--accent2)"></path></marker>
+</defs>
+<rect x="0" y="332" width="640" height="46" class="stone"></rect>
+<text x="18" y="362" class="txt" fill="#fff">abrasive stone / reference plane</text>
+<g id="rollerGroup">
+<circle id="roller" cx="450" cy="292" r="40" class="roller"></circle>
+<circle cx="450" cy="292" r="7" fill="#263238"></circle>
+</g>
+<path id="guideBody" class="guide" d="M385 245 L520 245 L535 282 L375 282 Z"></path>
+<polygon id="blade" class="blade" points=""></polygon>
+<line id="angleLine" class="centerline" x1="0" y1="0" x2="0" y2="0"></line>
+<line id="heightDim" class="dimension" x1="0" y1="0" x2="0" y2="0"></line>
+<line id="lengthDim" class="dimension" x1="0" y1="0" x2="0" y2="0"></line>
+<text id="heightLabel" class="txt" x="0" y="0">h</text>
+<text id="lengthLabel" class="txt" x="0" y="0">L</text>
+<text id="angleLabel" class="txt" x="0" y="0">θ</text>
+<text class="txt" x="414" y="238">printed carriage</text>
+<text class="txt" x="438" y="296" fill="#fff">roller</text>
+</svg>
+<h2>Stop-block setup</h2>
+<ol>
+<li>Place the carriage front registration face against the common zero face of the stop block.</li>
+<li>Choose the lane marked 25, 30, or 35.</li>
+<li>Slide the blade until its edge touches that lane's vertical stop face.</li>
+<li>Clamp with the sliding wedge, then verify the projection once with a ruler or depth gauge.</li>
+</ol>
+<p class="note small">This page is self-contained HTML/CSS/JavaScript. It has no network calls, fonts, frameworks, analytics, cookies, or external assets.</p>
+</div>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toFixed(3);
+function projection(height,deg){return height/Math.sin(deg*Math.PI/180)}
+function setText(id,text){$(id).textContent=text}
+function update(){
+const h=Math.max(0.01,parseFloat($('height').value)||12);
+const a=Math.min(60,Math.max(5,parseFloat($('angle').value)||25));
+const width=parseFloat($('bladeWidth').value)||0;
+const thick=parseFloat($('bladeThickness').value)||0;
+setText('hOut',fmt(h));setText('aOut',a.toFixed(2));
+setText('customLength',fmt(projection(h,a)));
+setText('l25',fmt(projection(h,25))+' mm');setText('l30',fmt(projection(h,30))+' mm');setText('l35',fmt(projection(h,35))+' mm');
+const cap=$('capacity'),th=$('thick');
+cap.textContent=width>=12&&width<=50?'Blade width is within the 12–50 mm printed carriage range.':'Blade width is outside the 12–50 mm printed carriage range.';
+cap.className=width>=12&&width<=50?'ok':'bad';
+th.textContent=thick>0&&thick<=6?'Blade thickness is within the 6 mm nominal clamp envelope.':'Blade thickness is outside the 6 mm nominal clamp envelope.';
+th.className=thick>0&&thick<=6?'ok':'bad';
+draw(h,a);
+}
+function draw(h,a){
+const stoneY=332,scale=7.2,cx=450,cy=stoneY-40;
+const bladeZ=h*scale;
+const bladeY=stoneY-bladeZ;
+const tipX=110;
+const guideX=cx-54;
+const angleRad=a*Math.PI/180;
+const slope=Math.tan(angleRad);
+const bladeTipY=stoneY-3;
+const bladeAtGuideY=bladeTipY-(guideX-tipX)*slope;
+$('blade').setAttribute('points',`${tipX},${bladeTipY} ${guideX+18},${bladeAtGuideY-8} ${guideX+24},${bladeAtGuideY+3} ${tipX+7},${bladeTipY+8}`);
+$('angleLine').setAttribute('x1',tipX);$('angleLine').setAttribute('y1',bladeTipY);$('angleLine').setAttribute('x2',guideX);$('angleLine').setAttribute('y2',bladeAtGuideY);
+$('heightDim').setAttribute('x1',guideX+35);$('heightDim').setAttribute('x2',guideX+35);$('heightDim').setAttribute('y1',stoneY);$('heightDim').setAttribute('y2',bladeAtGuideY);
+$('lengthDim').setAttribute('x1',tipX);$('lengthDim').setAttribute('x2',guideX);$('lengthDim').setAttribute('y1',370);$('lengthDim').setAttribute('y2',370);
+$('heightLabel').setAttribute('x',guideX+43);$('heightLabel').setAttribute('y',(stoneY+bladeAtGuideY)/2);
+$('heightLabel').textContent='h = '+fmt(h)+' mm';
+$('lengthLabel').setAttribute('x',(tipX+guideX)/2-38);$('lengthLabel').setAttribute('y',394);
+$('lengthLabel').textContent='L = '+fmt(projection(h,a))+' mm';
+$('angleLabel').setAttribute('x',tipX+42);$('angleLabel').setAttribute('y',bladeTipY-10);
+$('angleLabel').textContent='θ = '+a.toFixed(2)+'°';
+}
+document.querySelectorAll('button[data-angle]').forEach(btn=>btn.addEventListener('click',()=>{$('angle').value=btn.dataset.angle;document.querySelectorAll('button[data-angle]').forEach(b=>b.classList.toggle('active',b===btn));update()}));
+for(const id of ['height','angle','bladeWidth','bladeThickness'])$(id).addEventListener('input',()=>{document.querySelectorAll('button[data-angle]').forEach(b=>b.classList.toggle('active',parseFloat(b.dataset.angle)===parseFloat($('angle').value)));update()});
+update();
+</script>
+</body>
+</html>
