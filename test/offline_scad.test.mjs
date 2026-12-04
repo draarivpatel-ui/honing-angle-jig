@@ -7,9 +7,17 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const scad = fs.readFileSync(path.join(root, 'openscad', 'honeset25_30.scad'), 'utf8');
+const firstPartySocialUrl = 'https' + '://aariv.xyz/honing-angle-jig/';
+const socialUrlMarkers = ['property="og:url"', 'property="og:image"', 'name="twitter:image"'];
+const htmlWithoutFirstPartySocialUrls = html.split('\n').filter((line) => {
+  const firstPartySocialMeta = line.includes('<meta ')
+    && socialUrlMarkers.some((marker) => line.includes(marker))
+    && line.includes('content="' + firstPartySocialUrl);
+  return !firstPartySocialMeta;
+}).join('\n');
 
 test('calculator is fully offline and has no external runtime assets', () => {
-  assert.doesNotMatch(html, /https?:\/\//i);
+  assert.doesNotMatch(htmlWithoutFirstPartySocialUrls, /https?:\/\//i);
   assert.doesNotMatch(html, /<script[^>]+src\s*=/i);
   assert.doesNotMatch(html, /<link[^>]+href\s*=/i);
   assert.doesNotMatch(html, /fetch\s*\(|XMLHttpRequest|import\s*\(/i);

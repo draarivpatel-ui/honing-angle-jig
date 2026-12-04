@@ -36,6 +36,28 @@ test('documentation records verification commands and zero-dependency scope', ()
   assert.match(readme, /only the Node\.js standard library/);
 });
 
+test('social preview metadata and RGB PNG card are exact', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const baseUrl = 'https' + '://aariv.xyz/honing-angle-jig/';
+  const imageUrl = baseUrl + 'docs/og-preview.png';
+  for (const tag of [
+    '<meta property="og:title" content="HoneSet 25/30 - Printable Honing Angle Jig">',
+    '<meta property="og:description" content="Offline bevel projection calculator and printable honing jig CAD draft with exact angle geometry, assembly clearance audits, and deterministic STL parts.">',
+    '<meta property="og:url" content="' + baseUrl + '">',
+    '<meta property="og:image" content="' + imageUrl + '">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<meta name="twitter:image" content="' + imageUrl + '">'
+  ]) {
+    assert.ok(html.includes(tag), tag);
+  }
+  const png = fs.readFileSync(path.join(root, 'docs', 'og-preview.png'));
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+  assert.equal(png[24], 8);
+  assert.equal(png[25], 2);
+});
+
 test('documentation states the narrowed wedge, thickness envelope, and geometric audit boundary', () => {
   assert.match(readme, /nominal blade thickness envelope: \*\*1-6 mm\*\*/);
   assert.match(readme, /11 mm wedge would have 0.5 mm clearance per side/);
