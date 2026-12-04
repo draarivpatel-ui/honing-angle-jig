@@ -60,13 +60,14 @@ These are draft settings for evaluation prints, not validated production setting
 ## Assembly concept
 
 1. Print the carriage body, roller, wedge, and stop block.
-2. Remove stringing and print artifacts from the roller trunnions and bearing pockets.
-3. Press the roller trunnions into the open-top bearing pockets from above.
-4. Confirm that the roller rotates freely without rocking.
-5. Insert a blade into the converging centering bed.
-6. Register the carriage and blade against the selected stop lane.
-7. Slide the central wedge until it bears on the blade without slipping. Verify the hold manually; the CAD does not prove clamping force.
-8. Verify projection and angle before sharpening.
+2. Remove the roller's full-radius sacrificial print collar from the lower end, exposing the lower trunnion without cutting into its bearing surface.
+3. Remove stringing and print artifacts from the roller trunnions and bearing pockets.
+4. Press the roller trunnions into the open-top bearing pockets from above.
+5. Confirm that the roller rotates freely without rocking.
+6. Insert a blade into the converging centering bed.
+7. Register the carriage and blade against the selected stop lane.
+8. Slide the central wedge until it bears on the blade without slipping. Verify the hold manually; the CAD does not prove clamping force.
+9. Verify projection and angle before sharpening.
 
 ## Important pre-publication photo checklist
 

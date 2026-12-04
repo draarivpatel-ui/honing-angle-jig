@@ -2,15 +2,15 @@
   "schema": "honeset25-30-audit/v1",
   "ok": true,
   "partsAudited": 4,
-  "checksTotal": 49,
-  "checksPassed": 49,
+  "checksTotal": 61,
+  "checksPassed": 61,
   "checksFailed": 0,
   "meshViolations": 0,
   "totals": {
-    "triangles": 3904,
-    "edges": 5856,
+    "triangles": 3476,
+    "edges": 5214,
     "components": 4,
-    "volumeMm3": 98324.87602619574
+    "volumeMm3": 110560.5799941787
   },
   "meshAudits": [
     {
@@ -42,14 +42,17 @@
         "nonManifoldEdges": 0,
         "inconsistentOrientedEdges": 0,
         "triangles": 100,
-        "components": 1
+        "components": 1,
+        "bedContactArea": 2964,
+        "unsupportedOver45Area": 0,
+        "maxDownwardAngle": 0
       }
     },
     {
       "name": "honeset_carriage_body",
       "violations": [],
       "metrics": {
-        "volume": 37110.96067146302,
+        "volume": 48030.96067146293,
         "bounds": {
           "min": [
             0,
@@ -70,18 +73,21 @@
         "degenerate": 0,
         "nonFinite": 0,
         "normalMismatch": 0,
-        "edgeCount": 4824,
+        "edgeCount": 4470,
         "nonManifoldEdges": 0,
         "inconsistentOrientedEdges": 0,
-        "triangles": 3216,
-        "components": 1
+        "triangles": 2980,
+        "components": 1,
+        "bedContactArea": 3648,
+        "unsupportedOver45Area": 0,
+        "maxDownwardAngle": 0
       }
     },
     {
       "name": "honeset_wide_roller",
       "violations": [],
       "metrics": {
-        "volume": 19296.99180198118,
+        "volume": 20612.695769964223,
         "bounds": {
           "min": [
             0,
@@ -89,24 +95,27 @@
             0
           ],
           "max": [
-            70,
             20,
-            20
+            20,
+            70
           ],
           "size": [
-            70,
             20,
-            20
+            20,
+            70
           ]
         },
         "degenerate": 0,
         "nonFinite": 0,
         "normalMismatch": 0,
-        "edgeCount": 864,
+        "edgeCount": 576,
         "nonManifoldEdges": 0,
         "inconsistentOrientedEdges": 0,
-        "triangles": 576,
-        "components": 1
+        "triangles": 384,
+        "components": 1,
+        "bedContactArea": 313.2628533992465,
+        "unsupportedOver45Area": 0,
+        "maxDownwardAngle": 0
       }
     },
     {
@@ -138,7 +147,10 @@
         "nonManifoldEdges": 0,
         "inconsistentOrientedEdges": 0,
         "triangles": 12,
-        "components": 1
+        "components": 1,
+        "bedContactArea": 286,
+        "unsupportedOver45Area": 0,
+        "maxDownwardAngle": 0
       }
     }
   ],
@@ -154,13 +166,13 @@
         "interferes": false,
         "reason": "disjoint",
         "witness": {
-          "firstTriangle": 605,
+          "firstTriangle": 541,
           "secondTriangle": 71
         },
         "minDistance": 0.5,
         "minDistanceSquared": 0.25,
-        "evaluatedPairs": 715,
-        "broadphaseSkipped": 1851701,
+        "evaluatedPairs": 699,
+        "broadphaseSkipped": 1715781,
         "complete": true
       },
       {
@@ -171,13 +183,13 @@
         "interferes": false,
         "reason": "disjoint",
         "witness": {
-          "firstTriangle": 1603,
+          "firstTriangle": 1481,
           "secondTriangle": 0
         },
         "minDistance": 3,
         "minDistanceSquared": 9,
-        "evaluatedPairs": 491,
-        "broadphaseSkipped": 38101,
+        "evaluatedPairs": 486,
+        "broadphaseSkipped": 35274,
         "complete": true
       },
       {
@@ -206,12 +218,12 @@
         "reason": "disjoint",
         "witness": {
           "firstTriangle": 0,
-          "secondTriangle": 1591
+          "secondTriangle": 1473
         },
         "minDistance": 1,
         "minDistanceSquared": 1,
-        "evaluatedPairs": 190,
-        "broadphaseSkipped": 51266,
+        "evaluatedPairs": 179,
+        "broadphaseSkipped": 47501,
         "complete": true
       },
       {
@@ -265,14 +277,29 @@
       "detail": "38.000 mm <= 180 mm"
     },
     {
+      "id": "honeset_angle_stop_block:zmin-zero",
+      "pass": true,
+      "detail": "zmin=0.000000 mm"
+    },
+    {
+      "id": "honeset_angle_stop_block:bed-contact",
+      "pass": true,
+      "detail": "2964.000 mm^2 planar bed contact"
+    },
+    {
+      "id": "honeset_angle_stop_block:unsupported-over45-zero",
+      "pass": true,
+      "detail": "0.000000 mm^2 unsupported over 45 deg"
+    },
+    {
       "id": "honeset_carriage_body:watertight-manifold",
       "pass": true,
-      "detail": "4824 undirected edges, zero topology defects"
+      "detail": "4470 undirected edges, zero topology defects"
     },
     {
       "id": "honeset_carriage_body:positive-volume",
       "pass": true,
-      "detail": "37110.961 mm^3"
+      "detail": "48030.961 mm^3"
     },
     {
       "id": "honeset_carriage_body:single-shell",
@@ -282,7 +309,7 @@
     {
       "id": "honeset_carriage_body:manifest-sha256",
       "pass": true,
-      "detail": "ec75e5c74817cf0db49b46f2fff12fe5b3f3136e68b051561f78745d02e3aca7"
+      "detail": "9f4aaff814ec15a23f67a3eaa455bf7a45c68313cc6b3e55f3d2366b53990d85"
     },
     {
       "id": "honeset_carriage_body:bed-fit-x",
@@ -295,14 +322,29 @@
       "detail": "58.000 mm <= 180 mm"
     },
     {
+      "id": "honeset_carriage_body:zmin-zero",
+      "pass": true,
+      "detail": "zmin=0.000000 mm"
+    },
+    {
+      "id": "honeset_carriage_body:bed-contact",
+      "pass": true,
+      "detail": "3648.000 mm^2 planar bed contact"
+    },
+    {
+      "id": "honeset_carriage_body:unsupported-over45-zero",
+      "pass": true,
+      "detail": "0.000000 mm^2 unsupported over 45 deg"
+    },
+    {
       "id": "honeset_wide_roller:watertight-manifold",
       "pass": true,
-      "detail": "864 undirected edges, zero topology defects"
+      "detail": "576 undirected edges, zero topology defects"
     },
     {
       "id": "honeset_wide_roller:positive-volume",
       "pass": true,
-      "detail": "19296.992 mm^3"
+      "detail": "20612.696 mm^3"
     },
     {
       "id": "honeset_wide_roller:single-shell",
@@ -312,17 +354,32 @@
     {
       "id": "honeset_wide_roller:manifest-sha256",
       "pass": true,
-      "detail": "9d9299858839c5119adb2d5639682ba3788d5df1219da6dab93c12f46b4cbc4d"
+      "detail": "d59e2b2a3a76c1d9e6e99492b8d39be0ea9838b96273ed42ff9b96acc799ab8b"
     },
     {
       "id": "honeset_wide_roller:bed-fit-x",
       "pass": true,
-      "detail": "70.000 mm <= 180 mm"
+      "detail": "20.000 mm <= 180 mm"
     },
     {
       "id": "honeset_wide_roller:bed-fit-y",
       "pass": true,
       "detail": "20.000 mm <= 180 mm"
+    },
+    {
+      "id": "honeset_wide_roller:zmin-zero",
+      "pass": true,
+      "detail": "zmin=0.000000 mm"
+    },
+    {
+      "id": "honeset_wide_roller:bed-contact",
+      "pass": true,
+      "detail": "313.263 mm^2 planar bed contact"
+    },
+    {
+      "id": "honeset_wide_roller:unsupported-over45-zero",
+      "pass": true,
+      "detail": "0.000000 mm^2 unsupported over 45 deg"
     },
     {
       "id": "honeset_clamp_wedge:watertight-manifold",
@@ -353,6 +410,21 @@
       "id": "honeset_clamp_wedge:bed-fit-y",
       "pass": true,
       "detail": "26.000 mm <= 180 mm"
+    },
+    {
+      "id": "honeset_clamp_wedge:zmin-zero",
+      "pass": true,
+      "detail": "zmin=0.000000 mm"
+    },
+    {
+      "id": "honeset_clamp_wedge:bed-contact",
+      "pass": true,
+      "detail": "286.000 mm^2 planar bed contact"
+    },
+    {
+      "id": "honeset_clamp_wedge:unsupported-over45-zero",
+      "pass": true,
+      "detail": "0.000000 mm^2 unsupported over 45 deg"
     },
     {
       "id": "angle-25:projection-equation",
@@ -417,7 +489,7 @@
     {
       "id": "wall:carriageBedThickness",
       "pass": true,
-      "detail": "2.500 mm >= 2.4 mm"
+      "detail": "9.000 mm >= 2.4 mm"
     },
     {
       "id": "wall:carriagePocketFloorThickness",
@@ -437,12 +509,12 @@
     {
       "id": "assembly:honeset_carriage_body/honeset_wide_roller",
       "pass": true,
-      "detail": "minimum separation 0.500 mm >= 0.350 mm across 715 evaluated triangle pairs"
+      "detail": "minimum separation 0.500 mm >= 0.350 mm across 699 evaluated triangle pairs"
     },
     {
       "id": "assembly:honeset_carriage_body/honeset_clamp_wedge",
       "pass": true,
-      "detail": "minimum separation 3.000 mm >= 0.350 mm across 491 evaluated triangle pairs"
+      "detail": "minimum separation 3.000 mm >= 0.350 mm across 486 evaluated triangle pairs"
     },
     {
       "id": "assembly:honeset_wide_roller/honeset_clamp_wedge",
@@ -452,7 +524,7 @@
     {
       "id": "assembly-travel:honeset_clamp_wedge_sweep/honeset_carriage_body",
       "pass": true,
-      "detail": "minimum separation 1.000 mm >= 0.350 mm across 190 evaluated triangle pairs"
+      "detail": "minimum separation 1.000 mm >= 0.350 mm across 179 evaluated triangle pairs"
     },
     {
       "id": "assembly-travel:honeset_clamp_wedge_sweep/honeset_wide_roller",

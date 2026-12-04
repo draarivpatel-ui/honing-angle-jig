@@ -104,6 +104,33 @@ function componentCount(triangles) {
   return new Set([...pointIndex.values()].map(find)).size;
 }
 
+function printabilityMetrics(triangles, zmin) {
+  let bedContactArea = 0;
+  let unsupportedOver45Area = 0;
+  let maxDownwardAngle = -90;
+  for (const tri of triangles) {
+    const [a, b, c] = tri.vertices;
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+    const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+    const doubleArea = Math.hypot(n[0], n[1], n[2]);
+    if (doubleArea < 1e-12) continue;
+    const area = doubleArea / 2;
+    const nx = n[0] / doubleArea;
+    const ny = n[1] / doubleArea;
+    const nz = n[2] / doubleArea;
+    const atBed = tri.vertices.every((p) => Math.abs(p[2] - zmin) <= 1e-5);
+    if (atBed && nz < -0.999) {
+      bedContactArea += area;
+      continue;
+    }
+    const angle = Math.atan2(-nz, Math.hypot(nx, ny)) * 180 / Math.PI;
+    maxDownwardAngle = Math.max(maxDownwardAngle, angle);
+    if (angle > 45 + 1e-7) unsupportedOver45Area += area;
+  }
+  return { bedContactArea, unsupportedOver45Area, maxDownwardAngle };
+}
+
 export function auditMeshBuffer(buffer, name) {
   const violations = [];
   let parsed;
@@ -115,6 +142,7 @@ export function auditMeshBuffer(buffer, name) {
   const metrics = numericGeometry(parsed.triangles);
   metrics.triangles = parsed.triangleCount;
   metrics.components = componentCount(parsed.triangles);
+  Object.assign(metrics, printabilityMetrics(parsed.triangles, metrics.bounds.min[2]));
   if (metrics.nonFinite !== 0) violations.push(`${metrics.nonFinite} non-finite coordinates`);
   if (metrics.degenerate !== 0) violations.push(`${metrics.degenerate} degenerate triangles`);
   if (metrics.normalMismatch !== 0) violations.push(`${metrics.normalMismatch} facet normals disagree with winding`);
@@ -193,6 +221,9 @@ export function auditProject(stlDirectory = defaultStlDir, options = {}) {
     addCheck(checks, `${partName}:manifest-sha256`, actualHash === part.sha256, actualHash === part.sha256 ? actualHash : `expected ${part.sha256}, got ${actualHash}`);
     addCheck(checks, `${partName}:bed-fit-x`, audit.metrics.bounds.size[0] <= DESIGN.limits.bedX, `${audit.metrics.bounds.size[0].toFixed(3)} mm <= ${DESIGN.limits.bedX} mm`);
     addCheck(checks, `${partName}:bed-fit-y`, audit.metrics.bounds.size[1] <= DESIGN.limits.bedY, `${audit.metrics.bounds.size[1].toFixed(3)} mm <= ${DESIGN.limits.bedY} mm`);
+    addCheck(checks, `${partName}:zmin-zero`, Math.abs(audit.metrics.bounds.min[2]) <= 1e-6, `zmin=${audit.metrics.bounds.min[2].toFixed(6)} mm`);
+    addCheck(checks, `${partName}:bed-contact`, audit.metrics.bedContactArea > 1, `${audit.metrics.bedContactArea.toFixed(3)} mm^2 planar bed contact`);
+    addCheck(checks, `${partName}:unsupported-over45-zero`, audit.metrics.unsupportedOver45Area <= 1e-6, `${audit.metrics.unsupportedOver45Area.toFixed(6)} mm^2 unsupported over 45 deg`);
   }
 
   for (const { angleDeg, length } of measurements.projectionLengths) {

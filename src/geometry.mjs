@@ -17,7 +17,7 @@ export const DESIGN = Object.freeze({
     bedWidth: 60,
     bedYMin: 6,
     bedYMax: 36,
-    bedZMin: 9.5,
+    bedZMin: 3,
     bedTopZ: 12,
     bearingY: 48,
     bearingZ: 10,
@@ -93,6 +93,14 @@ export function rotateMeshX(mesh, radians) {
   const c = Math.abs(c0) < 1e-15 ? 0 : c0;
   const s = Math.abs(s0) < 1e-15 ? 0 : s0;
   return transformMesh(mesh, ([x, y, z]) => [x, c * y - s * z, s * y + c * z]);
+}
+
+export function rotateMeshY(mesh, radians) {
+  const c0 = Math.cos(radians);
+  const s0 = Math.sin(radians);
+  const c = Math.abs(c0) < 1e-15 ? 0 : c0;
+  const s = Math.abs(s0) < 1e-15 ? 0 : s0;
+  return transformMesh(mesh, ([x, y, z]) => [c * x + s * z, y, -s * x + c * z]);
 }
 
 export function normalizeMeshToBuildPlate(mesh) {
@@ -382,6 +390,30 @@ export function createWideRoller(design = DESIGN) {
   return {
     mesh: meshProfileRollerX(rings, design.carriage.bearingY, design.carriage.bearingZ, r.segments),
     spec: { rings }
+  };
+}
+
+export function createPrintableRoller(design = DESIGN) {
+  const r = design.roller;
+  const xOuter = r.width / 2 + r.trunnionLength;
+  const xMain = r.width / 2;
+  const rings = [
+    [-xOuter, r.radius],
+    [xMain, r.radius],
+    [xMain, r.trunnionRadius],
+    [xOuter, r.trunnionRadius]
+  ];
+  return {
+    mesh: rotateMeshY(meshProfileRollerX(rings, 0, 0, r.segments), -Math.PI / 2),
+    spec: {
+      rings,
+      axis: 'vertical',
+      sacrificialCollar: {
+        axialLength: r.trunnionLength,
+        radius: r.radius,
+        removalRequiredBeforeAssembly: true
+      }
+    }
   };
 }
 

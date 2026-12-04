@@ -49,7 +49,7 @@ test('OpenSCAD source is parametric, self-contained, and uses the exact projecti
 });
 
 test('OpenSCAD exposes every printable part selector', () => {
-  for (const part of ['stop', 'carriage', 'roller', 'wedge', 'assembly']) {
+  for (const part of ['stop', 'carriage', 'roller', 'roller_print', 'wedge', 'assembly']) {
     assert.match(scad, new RegExp(`"${part}"`));
   }
 });

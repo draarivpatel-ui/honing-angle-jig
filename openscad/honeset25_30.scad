@@ -1,8 +1,8 @@
 // HoneSet 25/30 - zero-hardware printable chisel and plane-iron honing jig.
 // Units: millimetres. OpenSCAD 2021.01 or newer.
-// Select part = "stop", "carriage", "roller", "wedge", or "assembly".
+// Select part = "stop", "carriage", "roller", "roller_print", "wedge", or "assembly".
 
-part = "assembly"; // ["stop", "carriage", "roller", "wedge", "assembly"]
+part = "assembly"; // ["stop", "carriage", "roller", "roller_print", "wedge", "assembly"]
 
 // Primary calibration parameter: vertical height of the clamped blade reference
 // plane above the stone/roller contact plane. Projection L = roller_height / sin(theta).
@@ -44,7 +44,7 @@ rail_top_z = 24;
 bed_width = 60;
 bearing_cavity_x_length = roller_width / 2 + trunnion_length + bearing_end_clearance - rail_inner_x;
 bed_top_z = roller_height;
-bed_thickness = 2.5;
+bed_thickness = bed_top_z - rail_bottom_z;
 front_brace_top_z = 12;
 wedge_width = 11;
 wedge_travel_forward = 4;
@@ -131,6 +131,14 @@ module wide_roller() {
   }
 }
 
+module wide_roller_print() {
+  color("#5b6770") union() {
+    cylinder(h = roller_width + trunnion_length, r = roller_radius, center = false, $fn = 96);
+    translate([0, 0, roller_width + trunnion_length])
+      cylinder(h = trunnion_length, r = trunnion_radius, center = false, $fn = 64);
+  }
+}
+
 module yz_prism(points_yz, width) {
   n = len(points_yz);
   // The generated STL uses this same convex-profile construction. This module
@@ -167,6 +175,7 @@ module assembled() {
 if (part == "stop") angle_stop_block();
 else if (part == "carriage") carriage_body();
 else if (part == "roller") translate([0, bearing_y, bearing_z]) wide_roller();
+else if (part == "roller_print") wide_roller_print();
 else if (part == "wedge") clamp_wedge();
 else assembled();
 

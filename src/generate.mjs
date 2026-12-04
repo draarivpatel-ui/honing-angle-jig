@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { DESIGN, createPartSet, mechanicalMeasurements, normalizeMeshToBuildPlate, rotateMeshX, signedVolume } from './geometry.mjs';
+import { DESIGN, createPartSet, createPrintableRoller, mechanicalMeasurements, normalizeMeshToBuildPlate, rotateMeshX, signedVolume } from './geometry.mjs';
 import { meshBounds, writeBinarySTL } from './stl.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,17 +23,25 @@ export function generateParts(outputDirectory = outDir) {
   for (const [name, part] of Object.entries(parts)) {
     // STLs are supplied as separate print plates rather than in assembly coordinates.
     // The wedge is inverted so its broad flat face is the build-plate face.
-    const printableMesh = normalizeMeshToBuildPlate(name === "honeset_clamp_wedge" ? rotateMeshX(part.mesh, Math.PI) : part.mesh);
+    let orientedMesh = part.mesh;
+    if (name === 'honeset_clamp_wedge') orientedMesh = rotateMeshX(part.mesh, Math.PI);
+    if (name === 'honeset_wide_roller') orientedMesh = createPrintableRoller(DESIGN).mesh;
+    const printableMesh = normalizeMeshToBuildPlate(orientedMesh);
     const stl = writeBinarySTL(printableMesh, name);
     const filename = `${name}.stl`;
     fs.writeFileSync(path.join(outputDirectory, filename), stl);
     const bounds = meshBounds(printableMesh);
     manifest.parts[name] = {
       filename,
-      triangles: part.mesh.triangles.length,
-      vertices: part.mesh.positions.length,
+      triangles: printableMesh.triangles.length,
+      vertices: printableMesh.positions.length,
       positiveVolumeMm3: signedVolume(printableMesh),
       bounds,
+      printOrientation: name === 'honeset_wide_roller'
+        ? 'axis vertical; full-radius sacrificial collar down; remove collar before assembly'
+        : name === 'honeset_clamp_wedge'
+          ? 'inverted; broad flat face down'
+          : 'as modeled; flat base down',
       sha256: crypto.createHash('sha256').update(stl).digest('hex')
     };
     files[name] = path.join(outputDirectory, filename);

@@ -61,7 +61,7 @@ Generated STL parts:
 - `honeset_wide_roller.stl`
 - `honeset_clamp_wedge.stl`
 
-The generated STLs are normalized to individual build plates rather than left in assembly coordinates. The wedge is inverted so its broad flat face is the build-contact face.
+The generated STLs are normalized to individual build plates rather than left in assembly coordinates. The wedge is inverted so its broad flat face is the build-contact face. The carriage blade bed is solid down to the base instead of a suspended ceiling. The roller stands axially upright on a full circular sacrificial collar; the collar is removed after printing to expose the lower trunnion. Every generated part is audited for planar bed contact and zero unsupported overhang area steeper than 45 degrees.
 
 ## Generate, audit, and test
 
@@ -109,10 +109,10 @@ These are conservative starting points for a 0.4 mm nozzle:
 - top/bottom layers: 5 minimum
 - infill: 35-50% gyroid or cubic
 - avoid brittle silk/matte blends for the wedge and bearing features
-- print the roller with its axis horizontal or split-orient it as best suited to your slicer; remove all bearing-surface artifacts before assembly
+- print the roller axially upright as exported; after printing, remove the full-radius sacrificial collar from the lower end and clean both trunnions before assembly
 - print one part at a time until fit is confirmed
 
-The bearing and wedge are dimensioned for nominal FDM clearance, but printer calibration differs. Measure the printed trunnion and pocket before use. Lightly scrape or sand only the bearing running surfaces if required; do not alter the stop faces used for angle registration.
+The bearing and wedge are dimensioned for nominal FDM clearance, but printer calibration differs. Measure the printed trunnion and pocket before use. Remove the sacrificial roller collar without cutting into either trunnion. Lightly scrape or sand only the bearing running surfaces if required; do not alter the stop faces used for angle registration.
 
 ## Use concept
 
