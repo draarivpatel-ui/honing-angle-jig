@@ -151,7 +151,7 @@ export function readIndex() {
     offset += 62;
     const name = data.subarray(offset, offset + nameLength).toString('utf8');
     offset += nameLength;
-    while ((offset - start) % 8 !== 0) offset++;
+    offset += 8 - ((62 + nameLength) % 8);
     entries.push({ path: name, hash });
   }
   return { valid: true, entries };
