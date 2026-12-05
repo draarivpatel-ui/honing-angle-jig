@@ -43,21 +43,34 @@
       "bedTopZ": 12,
       "bearingY": 48,
       "bearingZ": 10,
-      "trunnionRadius": 4,
-      "trunnionHalfLength": 2.5,
-      "cavityXMin": 31,
-      "cavityXMax": 35.6,
-      "cavityYMin": 43.4,
-      "cavityYMax": 52.6,
-      "cavityFloorTopZ": 5.5,
+      "bearingSlotYMin": 44.4,
+      "bearingSlotYMax": 51.6,
+      "bearingSlotFloorTopZ": 6.5,
       "frontBraceTopZ": 12
     },
     "roller": {
       "radius": 10,
       "width": 60,
-      "trunnionRadius": 4,
-      "trunnionLength": 5,
+      "boreRadius": 3.5,
       "segments": 48
+    },
+    "hardware": {
+      "axleBolt": {
+        "quantity": 1,
+        "size": "M6 x 100 mm",
+        "nominalDiameter": 6,
+        "shaftLength": 100,
+        "radius": 3
+      },
+      "hexNut": {
+        "quantity": 1,
+        "size": "M6"
+      },
+      "flatWasher": {
+        "quantity": 2,
+        "size": "M6",
+        "nominalThickness": 1.5
+      }
     },
     "wedge": {
       "width": 11,
@@ -95,14 +108,16 @@
       "wedgeLowestBedClearance": 1,
       "wedgeRearTravelRollerClearance": 1,
       "rollerSideClearance": 1,
-      "trunnionEndClearance": 0.6000000000000014,
-      "trunnionYRadialClearance": 0.6000000000000014,
-      "trunnionBottomClearance": 0.5
+      "rollerBoreAxleRadialClearance": 0.5,
+      "axleYRadialClearance": 0.6000000000000014,
+      "axleBottomClearance": 0.5,
+      "axleEndProtrusionPerSide": 6
     },
     "walls": {
       "stopBaseThickness": 6,
       "carriageBedThickness": 9,
-      "carriagePocketFloorThickness": 2.5,
+      "carriageBearingSlotFloorThickness": 3.5,
+      "rollerRadialWall": 6.5,
       "wedgeMinimumThickness": 2.8000000000000007,
       "centeringRibNominalWidth": 4
     },
@@ -115,6 +130,11 @@
       "minThickness": 1,
       "maxThickness": 6
     }
+  },
+  "dimensionsJson": {
+    "filename": "dimensions.json",
+    "canonical": true,
+    "sha256": "90452ef05b597c789b1b3595b2fd6e89da03faf9d6eb327f210be7431daa6646"
   },
   "parts": {
     "honeset_angle_stop_block": {
@@ -144,9 +164,9 @@
     },
     "honeset_carriage_body": {
       "filename": "honeset_carriage_body.stl",
-      "triangles": 2980,
-      "vertices": 1492,
-      "positiveVolumeMm3": 48030.959999999985,
+      "triangles": 2820,
+      "vertices": 1412,
+      "positiveVolumeMm3": 46320.8000000001,
       "bounds": {
         "min": [
           0,
@@ -165,13 +185,13 @@
         ]
       },
       "printOrientation": "as modeled; flat base down",
-      "sha256": "9f4aaff814ec15a23f67a3eaa455bf7a45c68313cc6b3e55f3d2366b53990d85"
+      "sha256": "46ad2a960f0a9f4ca8adedf9b9d86985486f151029186a49c3ccf68abd982f08"
     },
     "honeset_wide_roller": {
       "filename": "honeset_wide_roller.stl",
       "triangles": 384,
-      "vertices": 194,
-      "positiveVolumeMm3": 20612.69627539051,
+      "vertices": 192,
+      "positiveVolumeMm3": 16493.2896489257,
       "bounds": {
         "min": [
           0,
@@ -181,16 +201,16 @@
         "max": [
           20,
           20,
-          70
+          60
         ],
         "size": [
           20,
           20,
-          70
+          60
         ]
       },
-      "printOrientation": "axis vertical; full-radius sacrificial collar down; remove collar before assembly",
-      "sha256": "d59e2b2a3a76c1d9e6e99492b8d39be0ea9838b96273ed42ff9b96acc799ab8b"
+      "printOrientation": "axis vertical; annular end face down; no sacrificial collar or post-print machining",
+      "sha256": "c86e5c1a750aff4e20e46d4d02bc8f7aef357571e5f130c1790bd563fbedc979"
     },
     "honeset_clamp_wedge": {
       "filename": "honeset_clamp_wedge.stl",

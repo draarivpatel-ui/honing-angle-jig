@@ -2,7 +2,7 @@
   "name": "honeset-25-30",
   "version": "0.1.0",
   "private": true,
-  "description": "Zero-hardware printable chisel and plane-iron honing jig generator",
+  "description": "Low-hardware printable chisel and plane-iron honing jig generator",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -16,4 +16,3 @@
   "dependencies": {},
   "devDependencies": {}
 }
-

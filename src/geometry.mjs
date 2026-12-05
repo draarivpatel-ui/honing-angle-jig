@@ -21,16 +21,17 @@ export const DESIGN = Object.freeze({
     bedTopZ: 12,
     bearingY: 48,
     bearingZ: 10,
-    trunnionRadius: 4,
-    trunnionHalfLength: 2.5,
-    cavityXMin: 31,
-    cavityXMax: 35.6,
-    cavityYMin: 43.4,
-    cavityYMax: 52.6,
-    cavityFloorTopZ: 5.5,
+    bearingSlotYMin: 44.4,
+    bearingSlotYMax: 51.6,
+    bearingSlotFloorTopZ: 6.5,
     frontBraceTopZ: 12
   }),
-  roller: Object.freeze({ radius: 10, width: 60, trunnionRadius: 4, trunnionLength: 5, segments: 48 }),
+  roller: Object.freeze({ radius: 10, width: 60, boreRadius: 3.5, segments: 48 }),
+  hardware: Object.freeze({
+    axleBolt: Object.freeze({ quantity: 1, size: 'M6 x 100 mm', nominalDiameter: 6, shaftLength: 100, radius: 3 }),
+    hexNut: Object.freeze({ quantity: 1, size: 'M6' }),
+    flatWasher: Object.freeze({ quantity: 2, size: 'M6', nominalThickness: 1.5 })
+  }),
   wedge: Object.freeze({
     width: 11,
     yMin: 8,
@@ -312,6 +313,37 @@ export function meshProfileRollerX(rings, centerY, centerZ, segments = 48) {
   return mesh;
 }
 
+/** Hollow cylinder along x with a coaxial through-bore, centred at y,z. */
+export function meshHollowCylinderX({ width, outerRadius, boreRadius, centerY = 0, centerZ = 0, segments = 48 }) {
+  if (!(width > 0) || !(outerRadius > boreRadius) || !(boreRadius > 0)) {
+    throw new Error('hollow cylinder requires width > 0 and outerRadius > boreRadius > 0');
+  }
+  const mesh = emptyMesh();
+  const makeRing = (x, radius) => {
+    const ids = [];
+    for (let s = 0; s < segments; s++) {
+      const angle = (2 * Math.PI * s) / segments;
+      ids.push(addVertex(mesh, x, centerY + radius * Math.cos(angle), centerZ + radius * Math.sin(angle)));
+    }
+    return ids;
+  };
+  const leftOuter = makeRing(-width / 2, outerRadius);
+  const rightOuter = makeRing(width / 2, outerRadius);
+  const leftInner = makeRing(-width / 2, boreRadius);
+  const rightInner = makeRing(width / 2, boreRadius);
+  for (let s = 0; s < segments; s++) {
+    const t = (s + 1) % segments;
+    const midAngle = (2 * Math.PI * (s + 0.5)) / segments;
+    const radial = [0, Math.cos(midAngle), Math.sin(midAngle)];
+    const inward = [0, -radial[1], -radial[2]];
+    orientQuadInMesh(mesh, leftOuter[s], rightOuter[s], rightOuter[t], leftOuter[t], radial);
+    orientQuadInMesh(mesh, leftInner[s], leftInner[t], rightInner[t], rightInner[s], inward);
+    orientQuadInMesh(mesh, leftOuter[s], leftInner[s], leftInner[t], leftOuter[t], [-1, 0, 0]);
+    orientQuadInMesh(mesh, rightOuter[s], rightOuter[t], rightInner[t], rightInner[s], [1, 0, 0]);
+  }
+  return mesh;
+}
+
 function mirrorX(profile) {
   return profile.map(([x, y]) => [-x, y]).reverse();
 }
@@ -348,12 +380,12 @@ export function createCarriageBody(design = DESIGN) {
   ];
   for (const side of [-1, 1]) {
     const xr = (inner, outer) => side === 1 ? [inner, outer] : [-outer, -inner];
-    // The trunnion pocket opens toward the central channel so the roller can
-    // be lowered into place, then closes before the outer rail face.
-    boxes.push({ x: xr(c.cavityXMax, c.railOuterX), y: [4, 56], z: [c.railBottomZ, c.railTopZ] });
-    boxes.push({ x: xr(c.railInnerX, c.cavityXMax), y: [4, c.cavityYMin], z: [c.railBottomZ, c.railTopZ] });
-    boxes.push({ x: xr(c.railInnerX, c.cavityXMax), y: [c.cavityYMax, 56], z: [c.railBottomZ, c.railTopZ] });
-    boxes.push({ x: xr(c.railInnerX, c.cavityXMax), y: [c.cavityYMin, c.cavityYMax], z: [c.railBottomZ, c.cavityFloorTopZ] });
+    // The axle slot passes through the full rail width and remains open at the
+    // top, so a standard M6 bolt axle can be lowered in and fastened outside
+    // the rails. A continuous bottom web supports the bolt in the modeled pose.
+    boxes.push({ x: xr(c.railInnerX, c.railOuterX), y: [4, c.bearingSlotYMin], z: [c.railBottomZ, c.railTopZ] });
+    boxes.push({ x: xr(c.railInnerX, c.railOuterX), y: [c.bearingSlotYMax, 56], z: [c.railBottomZ, c.railTopZ] });
+    boxes.push({ x: xr(c.railInnerX, c.railOuterX), y: [c.bearingSlotYMin, c.bearingSlotYMax], z: [c.railBottomZ, c.bearingSlotFloorTopZ] });
   }
 
   // Stepped rectilinear centering ribs approximate a 51 mm-to-12 mm funnel.
@@ -377,42 +409,60 @@ export function createCarriageBody(design = DESIGN) {
 
 export function createWideRoller(design = DESIGN) {
   const r = design.roller;
-  const xOuter = r.width / 2 + r.trunnionLength;
-  const xMain = r.width / 2;
-  const rings = [
-    [-xOuter, r.trunnionRadius],
-    [-xMain, r.trunnionRadius],
-    [-xMain, r.radius],
-    [xMain, r.radius],
-    [xMain, r.trunnionRadius],
-    [xOuter, r.trunnionRadius]
-  ];
   return {
-    mesh: meshProfileRollerX(rings, design.carriage.bearingY, design.carriage.bearingZ, r.segments),
-    spec: { rings }
+    mesh: meshHollowCylinderX({
+      width: r.width,
+      outerRadius: r.radius,
+      boreRadius: r.boreRadius,
+      centerY: design.carriage.bearingY,
+      centerZ: design.carriage.bearingZ,
+      segments: r.segments
+    }),
+    spec: {
+      width: r.width,
+      outerRadius: r.radius,
+      boreRadius: r.boreRadius,
+      boreDiameter: r.boreRadius * 2
+    }
   };
 }
 
 export function createPrintableRoller(design = DESIGN) {
   const r = design.roller;
-  const xOuter = r.width / 2 + r.trunnionLength;
-  const xMain = r.width / 2;
+  const centered = meshHollowCylinderX({
+    width: r.width,
+    outerRadius: r.radius,
+    boreRadius: r.boreRadius,
+    segments: r.segments
+  });
+  return {
+    mesh: rotateMeshY(centered, -Math.PI / 2),
+    spec: {
+      width: r.width,
+      outerRadius: r.radius,
+      boreRadius: r.boreRadius,
+      boreDiameter: r.boreRadius * 2,
+      axis: 'vertical',
+      sacrificialCollar: null,
+      removalRequiredBeforeAssembly: false
+    }
+  };
+}
+
+export function createAxleHardware(design = DESIGN) {
+  const axle = design.hardware.axleBolt;
   const rings = [
-    [-xOuter, r.radius],
-    [xMain, r.radius],
-    [xMain, r.trunnionRadius],
-    [xOuter, r.trunnionRadius]
+    [-axle.shaftLength / 2, axle.radius],
+    [axle.shaftLength / 2, axle.radius]
   ];
   return {
-    mesh: rotateMeshY(meshProfileRollerX(rings, 0, 0, r.segments), -Math.PI / 2),
+    mesh: meshProfileRollerX(rings, design.carriage.bearingY, design.carriage.bearingZ, 48),
     spec: {
-      rings,
-      axis: 'vertical',
-      sacrificialCollar: {
-        axialLength: r.trunnionLength,
-        radius: r.radius,
-        removalRequiredBeforeAssembly: true
-      }
+      size: axle.size,
+      quantity: axle.quantity,
+      shaftLength: axle.shaftLength,
+      simplifiedRadius: axle.radius,
+      headsNutsAndThreadsNotModeled: true
     }
   };
 }
@@ -481,7 +531,8 @@ export function createAssemblyParts(design = DESIGN) {
     },
     'honeset_carriage_body': { mesh: parts.honeset_carriage_body.mesh, transform: { translate: [0, 0, 0] } },
     'honeset_wide_roller': { mesh: parts.honeset_wide_roller.mesh, transform: { translate: [0, 0, 0] } },
-    'honeset_clamp_wedge': { mesh: parts.honeset_clamp_wedge.mesh, transform: { translate: [0, 0, 0] } }
+    'honeset_clamp_wedge': { mesh: parts.honeset_clamp_wedge.mesh, transform: { translate: [0, 0, 0] } },
+    'honeset_m6_axle_hardware': { mesh: createAxleHardware(design).mesh, transform: { translate: [0, 0, 0] } }
   };
 }
 
@@ -504,8 +555,8 @@ export function mechanicalMeasurements(design = DESIGN) {
   const w = design.wedge;
   const centeringExitWidth = 12;
   const wedgeCenteringRibClearance = (centeringExitWidth - w.width) / 2;
-  const cavityYRadius = (c.cavityYMax - c.cavityYMin) / 2;
-  const trunnionEndClearance = c.cavityXMax - (design.roller.width / 2 + design.roller.trunnionLength);
+  const bearingSlotYRadius = (c.bearingSlotYMax - c.bearingSlotYMin) / 2;
+  const axleRadius = design.hardware.axleBolt.radius;
   const wedgeVerticalThicknesses = [
     w.topZ - w.frontBottomZ,
     w.topZ - w.rearBottomZ
@@ -518,14 +569,16 @@ export function mechanicalMeasurements(design = DESIGN) {
       wedgeLowestBedClearance: (w.frontBottomZ + w.travel.zMin) - c.bedTopZ,
       wedgeRearTravelRollerClearance: (c.bearingY - design.roller.radius) - (w.yMax + w.travel.yMax),
       rollerSideClearance: c.railInnerX - design.roller.width / 2,
-      trunnionEndClearance,
-      trunnionYRadialClearance: cavityYRadius - c.trunnionRadius,
-      trunnionBottomClearance: (c.bearingZ - c.trunnionRadius) - c.cavityFloorTopZ
+      rollerBoreAxleRadialClearance: design.roller.boreRadius - axleRadius,
+      axleYRadialClearance: bearingSlotYRadius - axleRadius,
+      axleBottomClearance: (c.bearingZ - axleRadius) - c.bearingSlotFloorTopZ,
+      axleEndProtrusionPerSide: (design.hardware.axleBolt.shaftLength - c.width) / 2
     },
     walls: {
       stopBaseThickness: design.stop.baseThickness,
       carriageBedThickness: c.bedTopZ - c.bedZMin,
-      carriagePocketFloorThickness: c.cavityFloorTopZ - c.railBottomZ,
+      carriageBearingSlotFloorThickness: c.bearingSlotFloorTopZ - c.railBottomZ,
+      rollerRadialWall: design.roller.radius - design.roller.boreRadius,
       wedgeMinimumThickness: Math.min(...wedgeVerticalThicknesses),
       centeringRibNominalWidth: 4
     },

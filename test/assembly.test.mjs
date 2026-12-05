@@ -10,28 +10,31 @@ function pairById(report, id) {
   return pair;
 }
 
-test('assembled carriage roller and wedge pose has zero interference and positive clearance', () => {
+test('assembled carriage roller wedge and M6 axle pose has zero interference and positive clearance', () => {
   const report = auditAssemblyInterference();
   assert.equal(report.ok, true);
-  assert.equal(report.pairs.length, 5);
+  assert.equal(report.pairs.length, 9);
   for (const pair of report.pairs.filter((row) => row.pose === 'assembled')) {
     assert.equal(pair.interferes, false, pair.id);
     assert.ok(pair.minDistance >= DESIGN.limits.minClearance, `${pair.id}: ${pair.minDistance}`);
   }
-  assert.ok(Math.abs(pairById(report, 'assembly:honeset_carriage_body/honeset_wide_roller').minDistance - 0.5) < 1e-9);
+  assert.ok(Math.abs(pairById(report, 'assembly:honeset_carriage_body/honeset_wide_roller').minDistance - 1) < 1e-9);
   assert.ok(Math.abs(pairById(report, 'assembly:honeset_carriage_body/honeset_clamp_wedge').minDistance - 3) < 1e-9);
+  assert.ok(Math.abs(pairById(report, 'assembly:honeset_carriage_body/honeset_m6_axle_hardware').minDistance - 0.5) < 1e-9);
+  assert.ok(pairById(report, 'assembly:honeset_wide_roller/honeset_m6_axle_hardware').minDistance > 0.49);
 });
 
-test('full wedge yz travel sweep has zero interference with carriage and roller', () => {
+test('full wedge yz travel sweep has zero interference with carriage roller and axle', () => {
   const report = auditAssemblyInterference();
   const travelPairs = report.pairs.filter((row) => row.pose === 'full-wedge-yz-travel-sweep');
-  assert.equal(travelPairs.length, 2);
+  assert.equal(travelPairs.length, 3);
   for (const pair of travelPairs) {
     assert.equal(pair.interferes, false, pair.id);
     assert.ok(pair.minDistance >= DESIGN.limits.minClearance, `${pair.id}: ${pair.minDistance}`);
   }
   assert.ok(Math.abs(pairById(report, 'assembly-travel:honeset_clamp_wedge_sweep/honeset_carriage_body').minDistance - 1) < 1e-9);
   assert.ok(pairById(report, 'assembly-travel:honeset_clamp_wedge_sweep/honeset_wide_roller').minDistance > 2.6);
+  assert.ok(pairById(report, 'assembly-travel:honeset_clamp_wedge_sweep/honeset_m6_axle_hardware').minDistance > 9.6);
 });
 
 test('wedge travel sweep is the convex yz translation envelope with positive volume', () => {
@@ -45,7 +48,7 @@ test('rear carriage geometry leaves the roller outside the rear corner blocks', 
   const carriage = createPartSet().honeset_carriage_body;
   const rearBlocks = carriage.spec.boxes.filter((box) => box.y[0] === 52 && box.y[1] === 58);
   assert.equal(rearBlocks.length, 2);
-  const rollerOuterX = DESIGN.roller.width / 2 + DESIGN.roller.trunnionLength;
+  const rollerOuterX = DESIGN.roller.width / 2;
   for (const box of rearBlocks) {
     const xGap = box.x[0] >= 0 ? box.x[0] - rollerOuterX : Math.abs(box.x[1]) - rollerOuterX;
     assert.ok(xGap >= DESIGN.limits.minClearance, `rear block x gap ${xGap}`);

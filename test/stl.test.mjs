@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createPartSet } from '../src/geometry.mjs';
+import { canonicalJson, createDimensionData } from '../src/dimensions.mjs';
 import { generateParts } from '../src/generate.mjs';
 import { parseBinarySTL, writeBinarySTL } from '../src/stl.mjs';
 
@@ -39,6 +40,23 @@ test('generated STL files have exact binary lengths and no trailing bytes', () =
     assert.equal(size, 84 + part.triangles * 50, part.filename);
     assert.doesNotThrow(() => parseBinarySTL(fs.readFileSync(file)));
   }
+});
+
+test('dimensions.json is canonical and byte reproducible across independent runs', () => {
+  const a = fs.mkdtempSync(path.join(os.tmpdir(), 'honeset-dimensions-a-'));
+  const b = fs.mkdtempSync(path.join(os.tmpdir(), 'honeset-dimensions-b-'));
+  generateParts(a);
+  generateParts(b);
+  const expected = canonicalJson(createDimensionData());
+  const first = fs.readFileSync(path.join(a, 'dimensions.json'), 'utf8');
+  const second = fs.readFileSync(path.join(b, 'dimensions.json'), 'utf8');
+  assert.equal(first, expected);
+  assert.equal(second, expected);
+  assert.match(first, /"schema": "honeset25-30-dimensions\/v1"/);
+  assert.match(first, /"part": "M6 x 100 mm hex-head bolt"/);
+  assert.match(first, /"boreDiameter": 7/);
+  assert.match(first, /No clamp force, slip resistance, repeatability, or safe holding capacity is claimed\./);
+  assert.doesNotMatch(first, /0\.6000000000000014|24\.000000000000004|2\.8000000000000007/);
 });
 
 test('binary STL parser rejects truncated files', () => {

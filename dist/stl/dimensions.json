@@ -1,0 +1,143 @@
+{
+  "assumptions": {
+    "angleAccuracy": "Nominal running clearance in the roller bore and axle slots can shift the effective roller center. The resulting bevel angle must be measured physically; no angular accuracy is claimed.",
+    "axleHardware": "The collision model simplifies the M6 axle as a smooth 6 mm diameter cylinder. Bolt head, nut, washers, and thread form are not modeled.",
+    "bearingSlots": "The axle slots are open at the top and do not positively retain the axle against lifting. Downward honing pressure is assumed in the modeled use pose.",
+    "wedgeClamp": "The central wedge is a friction positioning concept only. No clamp force, slip resistance, repeatability, or safe holding capacity is claimed."
+  },
+  "blade": {
+    "maxThickness": 6,
+    "maxWidth": 50,
+    "minThickness": 1,
+    "minWidth": 12
+  },
+  "design": {
+    "anglesDeg": [
+      25,
+      30,
+      35
+    ],
+    "name": "HoneSet 25/30",
+    "rollerHeight": 12
+  },
+  "hardwareBom": [
+    {
+      "nominalDiameter": 6,
+      "part": "M6 x 100 mm hex-head bolt",
+      "purpose": "roller axle",
+      "quantity": 1,
+      "shaftLength": 100
+    },
+    {
+      "part": "M6 hex nut",
+      "purpose": "axle end fastening",
+      "quantity": 1
+    },
+    {
+      "nominalThickness": 1.5,
+      "part": "M6 flat washer",
+      "purpose": "rail face bearing washers",
+      "quantity": 2
+    }
+  ],
+  "measurements": {
+    "bladeSupport": {
+      "bedWidth": 60,
+      "centeringEntryWidth": 51,
+      "centeringExitWidth": 12,
+      "maxThickness": 6,
+      "maxWidth": 50,
+      "minThickness": 1,
+      "minWidth": 12
+    },
+    "clearances": {
+      "axleBottomClearance": 0.5,
+      "axleEndProtrusionPerSide": 6,
+      "axleYRadialClearance": 0.6,
+      "rollerBoreAxleRadialClearance": 0.5,
+      "rollerSideClearance": 1,
+      "wedgeCenteringRibClearance": 0.5,
+      "wedgeLowestBedClearance": 1,
+      "wedgeLowestFrontBraceClearance": 1,
+      "wedgeRearTravelRollerClearance": 1
+    },
+    "projectionLengths": [
+      {
+        "angleDeg": 25,
+        "length": 28.394418998
+      },
+      {
+        "angleDeg": 30,
+        "length": 24
+      },
+      {
+        "angleDeg": 35,
+        "length": 20.921361547
+      }
+    ],
+    "walls": {
+      "carriageBearingSlotFloorThickness": 3.5,
+      "carriageBedThickness": 9,
+      "centeringRibNominalWidth": 4,
+      "rollerRadialWall": 6.5,
+      "stopBaseThickness": 6,
+      "wedgeMinimumThickness": 2.8
+    }
+  },
+  "printableParts": {
+    "honeset_angle_stop_block": {
+      "baseDepth": 38,
+      "baseThickness": 6,
+      "generatedStlOmitsRaisedLabels": true,
+      "laneWidth": 26,
+      "riserHeight": 12,
+      "width": 78
+    },
+    "honeset_carriage_body": {
+      "bearingSlotFloorTopZ": 6.5,
+      "bearingSlotYMax": 51.6,
+      "bearingSlotYMin": 44.4,
+      "bearingY": 48,
+      "bearingZ": 10,
+      "bedTopZ": 12,
+      "bedWidth": 60,
+      "bedYMax": 36,
+      "bedYMin": 6,
+      "bedZMin": 3,
+      "depth": 58,
+      "frontBraceTopZ": 12,
+      "railBottomZ": 3,
+      "railInnerX": 31,
+      "railOuterX": 44,
+      "railTopZ": 24,
+      "width": 88
+    },
+    "honeset_clamp_wedge": {
+      "frontBottomZ": 15,
+      "rearBottomZ": 18.2,
+      "topZ": 21,
+      "travel": {
+        "yMax": 3,
+        "yMin": -4,
+        "zMax": 3,
+        "zMin": -2
+      },
+      "width": 11,
+      "yMax": 34,
+      "yMin": 8
+    },
+    "honeset_wide_roller": {
+      "boreDiameter": 7,
+      "boreRadius": 3.5,
+      "outerDiameter": 20,
+      "outerRadius": 10,
+      "printAxis": "vertical",
+      "sacrificialCollarRequired": false,
+      "segments": 48,
+      "width": 60
+    }
+  },
+  "schema": "honeset25-30-dimensions/v1",
+  "source": "src/geometry.mjs DESIGN object",
+  "units": "mm"
+}

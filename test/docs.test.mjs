@@ -25,7 +25,7 @@ test('MakerWorld draft avoids fake print claims, PII, and hardcoded local paths'
 });
 
 test('documentation honestly identifies draft print status', () => {
-  assert.match(readme, /No physical print, competition submission, or measured sharpening result is claimed/);
+  assert.match(readme, /No physical print, competition submission, measured clamp force, or measured sharpening result is claimed/);
   assert.match(readme, /draft, not yet print-validated/);
   assert.doesNotMatch(readme, /[A-Za-z]:[\\/]fleet[\\/]/);
 });
@@ -34,6 +34,29 @@ test('documentation records verification commands and zero-dependency scope', ()
   assert.match(readme, /node --test/);
   assert.match(readme, /No packages need to be installed/);
   assert.match(readme, /only the Node\.js standard library/);
+});
+
+test('documentation states the M6 hardware BOM and fabrication assumptions honestly', () => {
+  assert.match(readme, /Required hardware BOM/);
+  assert.match(readme, /M6 x 100 mm hex-head bolt/);
+  assert.match(readme, /M6 hex nut/);
+  assert.match(readme, /M6 flat washers/);
+  assert.match(readme, /7 mm diameter/);
+  assert.match(readme, /no sacrificial collar, trimming, turning, or other post-print machining/);
+  assert.match(readme, /do not positively retain the axle against lifting/);
+  assert.match(readme, /known SCAD\/STL parity difference/);
+  assert.match(readme, /dist\/stl\/dimensions\.json/);
+  assert.match(listing, /Required hardware/);
+  assert.match(listing, /Standard M6 axle hardware avoids printed-trunnion machining/);
+});
+
+test('documentation does not overclaim the friction wedge or physical validation', () => {
+  assert.match(readme, /friction positioning concept/);
+  assert.match(readme, /no screw, cam, clamp bar, side guide, positive lock, handle, spring preload, or measured clamp force/i);
+  assert.match(readme, /No slip resistance, repeatability, or safe holding capacity is claimed/);
+  assert.match(readme, /must be physically prototyped and measured before any publication or real sharpening use/i);
+  assert.match(listing, /no clamp force or slip resistance is claimed/i);
+  assert.doesNotMatch(`${readme}\n${listing}`, /\b(clamp force measured|measured clamp force of|positively locked clamp|proven clamping)\b/i);
 });
 
 test('social preview metadata and RGB PNG card are exact', () => {

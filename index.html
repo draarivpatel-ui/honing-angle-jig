@@ -47,7 +47,7 @@
 <div class="result">35° steep<strong id="l35">20.918 mm</strong></div>
 </div>
 <p id="capacity" class="ok">Blade width is within the 12-50 mm printed carriage range.</p>
-<p id="thick" class="ok">Blade thickness is within the 1-6 mm nominal clamp envelope.</p>
+<p id="thick" class="ok">Blade thickness is within the 1-6 mm nominal wedge envelope.</p>
 <p class="note">Measure projection from the front registration plane of the carriage to the cutting edge. Re-measure after the first honing pass; abrasive wear and blade thickness tolerances can shift the effective angle slightly.</p>
 </div>
 <div class="card">
@@ -82,7 +82,7 @@
 <li>Place the carriage front registration face against the common zero face of the stop block.</li>
 <li>Choose the lane marked 25, 30, or 35.</li>
 <li>Slide the blade until its edge touches that lane's vertical stop face.</li>
-<li>Set the sliding wedge, then verify the projection once with a ruler or depth gauge.</li>
+<li>Set the sliding wedge only as a friction positioning concept, then verify the projection and hold manually before any prototype use.</li>
 </ol>
 <p class="note small">This page is self-contained HTML/CSS/JavaScript. It has no network calls, fonts, frameworks, analytics, cookies, or external assets.</p>
 </div>
@@ -105,7 +105,7 @@ setText('l25',fmt(projection(h,25))+' mm');setText('l30',fmt(projection(h,30))+'
 const cap=$('capacity'),th=$('thick');
 cap.textContent=width>=12&&width<=50?'Blade width is within the 12-50 mm printed carriage range.':'Blade width is outside the 12-50 mm printed carriage range.';
 cap.className=width>=12&&width<=50?'ok':'bad';
-th.textContent=thick>=1&&thick<=6?'Blade thickness is within the 1-6 mm nominal clamp envelope.':'Blade thickness is outside the 1-6 mm nominal clamp envelope.';
+th.textContent=thick>=1&&thick<=6?'Blade thickness is within the 1-6 mm nominal wedge envelope.':'Blade thickness is outside the 1-6 mm nominal wedge envelope.';
 th.className=thick>=1&&thick<=6?'ok':'bad';
 draw(h,a);
 }

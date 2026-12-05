@@ -1,8 +1,8 @@
-// HoneSet 25/30 - zero-hardware printable chisel and plane-iron honing jig.
+// HoneSet 25/30 - low-hardware printable chisel and plane-iron honing jig.
 // Units: millimetres. OpenSCAD 2021.01 or newer.
-// Select part = "stop", "carriage", "roller", "roller_print", "wedge", or "assembly".
+// Select part = "stop", "carriage", "roller", "roller_print", "axle", "wedge", or "assembly".
 
-part = "assembly"; // ["stop", "carriage", "roller", "roller_print", "wedge", "assembly"]
+part = "assembly"; // ["stop", "carriage", "roller", "roller_print", "axle", "wedge", "assembly"]
 
 // Primary calibration parameter: vertical height of the clamped blade reference
 // plane above the stone/roller contact plane. Projection L = roller_height / sin(theta).
@@ -23,26 +23,26 @@ blade_max_width = 50;
 blade_min_thickness = 1;
 blade_max_thickness = 6;
 
-// Roller and bearing dimensions.
+// Roller, M6 axle, and bearing-slot dimensions.
 roller_radius = 10;
 roller_width = 60;
-trunnion_radius = 4;
-trunnion_length = 5;
+roller_bore_radius = 3.5;
+axle_radius = 3;
+axle_length = 100;
 bearing_y = 48;
 bearing_z = 10;
 bearing_radial_clearance = 0.6;
 bearing_bottom_clearance = 0.5;
-bearing_end_clearance = 0.6;
-bearing_cavity_y_radius = trunnion_radius + bearing_radial_clearance;
-bearing_cavity_floor_z = bearing_z - trunnion_radius - bearing_bottom_clearance;
+bearing_slot_y_radius = axle_radius + bearing_radial_clearance;
+bearing_slot_floor_z = bearing_z - axle_radius - bearing_bottom_clearance;
 
 // Carriage dimensions.
+carriage_width = 88;
 rail_inner_x = 31;
 rail_outer_x = 44;
 rail_bottom_z = 3;
 rail_top_z = 24;
 bed_width = 60;
-bearing_cavity_x_length = roller_width / 2 + trunnion_length + bearing_end_clearance - rail_inner_x;
 bed_top_z = roller_height;
 bed_thickness = bed_top_z - rail_bottom_z;
 front_brace_top_z = 12;
@@ -87,6 +87,7 @@ module centering_rib(side = 1) {
       cube([4, 4, 2.3]);
   }
 }
+
 module carriage_body() {
   color("#74a7a0") difference() {
     union() {
@@ -104,39 +105,45 @@ module carriage_body() {
       centering_rib(1);
       centering_rib(-1);
     }
-    // Open-top trunnion bearing pockets, 0.6 mm end clearance and
-    // at least 0.5 mm running clearance in the supported directions.
+    // Open-top through slots for a removable standard M6 axle. The slot floor
+    // is continuous, but the open top does not positively retain the axle
+    // against lifting.
     for (side = [-1, 1])
       translate([
-        side == 1 ? rail_inner_x : -(rail_inner_x + bearing_cavity_x_length),
-        bearing_y - bearing_cavity_y_radius,
-        bearing_cavity_floor_z
+        side == 1 ? rail_inner_x : -rail_outer_x,
+        bearing_y - bearing_slot_y_radius,
+        bearing_slot_floor_z
       ])
         cube([
-          bearing_cavity_x_length,
-          2 * bearing_cavity_y_radius,
-          rail_top_z - bearing_cavity_floor_z + 1
+          rail_outer_x - rail_inner_x,
+          2 * bearing_slot_y_radius,
+          rail_top_z - bearing_slot_floor_z + 1
         ]);
   }
 }
 
 module wide_roller() {
-  color("#5b6770") union() {
+  color("#5b6770") difference() {
     rotate([0, 90, 0])
       cylinder(h = roller_width, r = roller_radius, center = true, $fn = 96);
-    for (side = [-1, 1])
-      translate([side * (roller_width / 2 + trunnion_length / 2), 0, 0])
-        rotate([0, 90, 0])
-          cylinder(h = trunnion_length, r = trunnion_radius, center = true, $fn = 64);
+    rotate([0, 90, 0])
+      cylinder(h = roller_width + 2, r = roller_bore_radius, center = true, $fn = 64);
   }
 }
 
 module wide_roller_print() {
-  color("#5b6770") union() {
-    cylinder(h = roller_width + trunnion_length, r = roller_radius, center = false, $fn = 96);
-    translate([0, 0, roller_width + trunnion_length])
-      cylinder(h = trunnion_length, r = trunnion_radius, center = false, $fn = 64);
+  color("#5b6770") difference() {
+    cylinder(h = roller_width, r = roller_radius, center = false, $fn = 96);
+    translate([0, 0, -1])
+      cylinder(h = roller_width + 2, r = roller_bore_radius, center = false, $fn = 64);
   }
+}
+
+module axle_hardware() {
+  // Simplified visualization only. Bolt head, nut, washers, and threads are not modeled.
+  color("#b8b8b8")
+    rotate([0, 90, 0])
+      cylinder(h = axle_length, r = axle_radius, center = true, $fn = 64);
 }
 
 module yz_prism(points_yz, width) {
@@ -169,6 +176,7 @@ module assembled() {
   translate([0, 70, 0]) angle_stop_block();
   carriage_body();
   translate([0, bearing_y, bearing_z]) wide_roller();
+  translate([0, bearing_y, bearing_z]) axle_hardware();
   clamp_wedge();
 }
 
@@ -176,6 +184,7 @@ if (part == "stop") angle_stop_block();
 else if (part == "carriage") carriage_body();
 else if (part == "roller") translate([0, bearing_y, bearing_z]) wide_roller();
 else if (part == "roller_print") wide_roller_print();
+else if (part == "axle") translate([0, bearing_y, bearing_z]) axle_hardware();
 else if (part == "wedge") clamp_wedge();
 else assembled();
 
@@ -183,6 +192,3 @@ echo("25 deg projection", projection_length(primary_angle));
 echo("30 deg projection", projection_length(micro_angle));
 echo("35 deg projection", projection_length(steep_angle));
 echo("wedge width", wedge_width);
-
-
-

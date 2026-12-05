@@ -68,13 +68,17 @@ test('narrow central wedge is narrower than the tightest centering-rib throat', 
   assert.ok(m.clearances.wedgeLowestBedClearance >= DESIGN.blade.minThickness);
 });
 
-test('roller geometry uses the documented reference height', () => {
+test('roller bore and M6 axle geometry use the documented reference height', () => {
   assert.equal(DESIGN.rollerHeight, 12);
   assert.equal(DESIGN.carriage.bedTopZ, 12);
   assert.equal(DESIGN.carriage.bearingZ - DESIGN.roller.radius, 0);
+  assert.equal(DESIGN.roller.boreRadius, 3.5);
+  assert.equal(DESIGN.hardware.axleBolt.radius, 3);
+  assert.equal(DESIGN.hardware.axleBolt.shaftLength, 100);
   assert.ok(DESIGN.roller.width / 2 + DESIGN.limits.minClearance <= DESIGN.carriage.railInnerX);
   assert.ok(DESIGN.carriage.bedYMax + DESIGN.limits.minClearance <= DESIGN.carriage.bearingY - DESIGN.roller.radius);
-  assert.ok(DESIGN.roller.width / 2 + DESIGN.roller.trunnionLength + DESIGN.limits.minClearance <= DESIGN.carriage.cavityXMax);
+  assert.ok(DESIGN.hardware.axleBolt.shaftLength > DESIGN.carriage.width);
+  assert.ok((DESIGN.carriage.bearingSlotYMax - DESIGN.carriage.bearingSlotYMin) / 2 - DESIGN.hardware.axleBolt.radius >= DESIGN.limits.minClearance);
 });
 
 

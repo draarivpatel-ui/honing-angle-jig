@@ -2,15 +2,15 @@
   "schema": "honeset25-30-audit/v1",
   "ok": true,
   "partsAudited": 4,
-  "checksTotal": 61,
-  "checksPassed": 61,
+  "checksTotal": 68,
+  "checksPassed": 68,
   "checksFailed": 0,
   "meshViolations": 0,
   "totals": {
-    "triangles": 3476,
-    "edges": 5214,
+    "triangles": 3316,
+    "edges": 4974,
     "components": 4,
-    "volumeMm3": 110560.5799941787
+    "volumeMm3": 104731.0141887968
   },
   "meshAudits": [
     {
@@ -52,7 +52,7 @@
       "name": "honeset_carriage_body",
       "violations": [],
       "metrics": {
-        "volume": 48030.96067146293,
+        "volume": 46320.80134582527,
         "bounds": {
           "min": [
             0,
@@ -73,10 +73,10 @@
         "degenerate": 0,
         "nonFinite": 0,
         "normalMismatch": 0,
-        "edgeCount": 4470,
+        "edgeCount": 4230,
         "nonManifoldEdges": 0,
         "inconsistentOrientedEdges": 0,
-        "triangles": 2980,
+        "triangles": 2820,
         "components": 1,
         "bedContactArea": 3648,
         "unsupportedOver45Area": 0,
@@ -87,7 +87,7 @@
       "name": "honeset_wide_roller",
       "violations": [],
       "metrics": {
-        "volume": 20612.695769964223,
+        "volume": 16493.28929022,
         "bounds": {
           "min": [
             0,
@@ -97,12 +97,12 @@
           "max": [
             20,
             20,
-            70
+            60
           ],
           "size": [
             20,
             20,
-            70
+            60
           ]
         },
         "degenerate": 0,
@@ -113,7 +113,7 @@
         "inconsistentOrientedEdges": 0,
         "triangles": 384,
         "components": 1,
-        "bedContactArea": 313.2628533992465,
+        "bedContactArea": 274.888154837,
         "unsupportedOver45Area": 0,
         "maxDownwardAngle": 0
       }
@@ -166,13 +166,13 @@
         "interferes": false,
         "reason": "disjoint",
         "witness": {
-          "firstTriangle": 541,
-          "secondTriangle": 71
+          "firstTriangle": 424,
+          "secondTriangle": 225
         },
-        "minDistance": 0.5,
-        "minDistanceSquared": 0.25,
-        "evaluatedPairs": 699,
-        "broadphaseSkipped": 1715781,
+        "minDistance": 0.9999999999999999,
+        "minDistanceSquared": 0.9999999999999998,
+        "evaluatedPairs": 656,
+        "broadphaseSkipped": 1082224,
         "complete": true
       },
       {
@@ -183,13 +183,30 @@
         "interferes": false,
         "reason": "disjoint",
         "witness": {
-          "firstTriangle": 1481,
+          "firstTriangle": 1401,
           "secondTriangle": 0
         },
         "minDistance": 3,
         "minDistanceSquared": 9,
-        "evaluatedPairs": 486,
-        "broadphaseSkipped": 35274,
+        "evaluatedPairs": 476,
+        "broadphaseSkipped": 33364,
+        "complete": true
+      },
+      {
+        "id": "assembly:honeset_carriage_body/honeset_m6_axle_hardware",
+        "pose": "assembled",
+        "first": "honeset_carriage_body",
+        "second": "honeset_m6_axle_hardware",
+        "interferes": false,
+        "reason": "disjoint",
+        "witness": {
+          "firstTriangle": 192,
+          "secondTriangle": 71
+        },
+        "minDistance": 0.5,
+        "minDistanceSquared": 0.25,
+        "evaluatedPairs": 616,
+        "broadphaseSkipped": 540824,
         "complete": true
       },
       {
@@ -200,13 +217,47 @@
         "interferes": false,
         "reason": "disjoint",
         "witness": {
-          "firstTriangle": 231,
+          "firstTriangle": 153,
           "secondTriangle": 0
         },
         "minDistance": 6.225181679305202,
         "minDistanceSquared": 38.75288694035714,
-        "evaluatedPairs": 666,
-        "broadphaseSkipped": 6246,
+        "evaluatedPairs": 334,
+        "broadphaseSkipped": 4274,
+        "complete": true
+      },
+      {
+        "id": "assembly:honeset_wide_roller/honeset_m6_axle_hardware",
+        "pose": "assembled",
+        "first": "honeset_wide_roller",
+        "second": "honeset_m6_axle_hardware",
+        "interferes": false,
+        "reason": "disjoint",
+        "witness": {
+          "firstTriangle": 43,
+          "secondTriangle": 11
+        },
+        "minDistance": 0.4989294616192949,
+        "minDistanceSquared": 0.24893060767171948,
+        "evaluatedPairs": 1536,
+        "broadphaseSkipped": 72192,
+        "complete": true
+      },
+      {
+        "id": "assembly:honeset_clamp_wedge/honeset_m6_axle_hardware",
+        "pose": "assembled",
+        "first": "honeset_clamp_wedge",
+        "second": "honeset_m6_axle_hardware",
+        "interferes": false,
+        "reason": "disjoint",
+        "witness": {
+          "firstTriangle": 0,
+          "secondTriangle": 39
+        },
+        "minDistance": 13.224744461883077,
+        "minDistanceSquared": 174.89386608210714,
+        "evaluatedPairs": 224,
+        "broadphaseSkipped": 2080,
         "complete": true
       },
       {
@@ -218,12 +269,12 @@
         "reason": "disjoint",
         "witness": {
           "firstTriangle": 0,
-          "secondTriangle": 1473
+          "secondTriangle": 1393
         },
         "minDistance": 1,
         "minDistanceSquared": 1,
-        "evaluatedPairs": 179,
-        "broadphaseSkipped": 47501,
+        "evaluatedPairs": 175,
+        "broadphaseSkipped": 44945,
         "complete": true
       },
       {
@@ -235,12 +286,29 @@
         "reason": "disjoint",
         "witness": {
           "firstTriangle": 0,
-          "secondTriangle": 231
+          "secondTriangle": 153
         },
         "minDistance": 2.629526795342364,
         "minDistanceSquared": 6.914411167423484,
-        "evaluatedPairs": 203,
-        "broadphaseSkipped": 9013,
+        "evaluatedPairs": 130,
+        "broadphaseSkipped": 6014,
+        "complete": true
+      },
+      {
+        "id": "assembly-travel:honeset_clamp_wedge_sweep/honeset_m6_axle_hardware",
+        "pose": "full-wedge-yz-travel-sweep",
+        "first": "honeset_clamp_wedge_sweep",
+        "second": "honeset_m6_axle_hardware",
+        "interferes": false,
+        "reason": "disjoint",
+        "witness": {
+          "firstTriangle": 0,
+          "secondTriangle": 39
+        },
+        "minDistance": 9.627165904368068,
+        "minDistanceSquared": 92.68232335022704,
+        "evaluatedPairs": 270,
+        "broadphaseSkipped": 2802,
         "complete": true
       }
     ]
@@ -294,12 +362,12 @@
     {
       "id": "honeset_carriage_body:watertight-manifold",
       "pass": true,
-      "detail": "4470 undirected edges, zero topology defects"
+      "detail": "4230 undirected edges, zero topology defects"
     },
     {
       "id": "honeset_carriage_body:positive-volume",
       "pass": true,
-      "detail": "48030.961 mm^3"
+      "detail": "46320.801 mm^3"
     },
     {
       "id": "honeset_carriage_body:single-shell",
@@ -309,7 +377,7 @@
     {
       "id": "honeset_carriage_body:manifest-sha256",
       "pass": true,
-      "detail": "9f4aaff814ec15a23f67a3eaa455bf7a45c68313cc6b3e55f3d2366b53990d85"
+      "detail": "46ad2a960f0a9f4ca8adedf9b9d86985486f151029186a49c3ccf68abd982f08"
     },
     {
       "id": "honeset_carriage_body:bed-fit-x",
@@ -344,7 +412,7 @@
     {
       "id": "honeset_wide_roller:positive-volume",
       "pass": true,
-      "detail": "20612.696 mm^3"
+      "detail": "16493.289 mm^3"
     },
     {
       "id": "honeset_wide_roller:single-shell",
@@ -354,7 +422,7 @@
     {
       "id": "honeset_wide_roller:manifest-sha256",
       "pass": true,
-      "detail": "d59e2b2a3a76c1d9e6e99492b8d39be0ea9838b96273ed42ff9b96acc799ab8b"
+      "detail": "c86e5c1a750aff4e20e46d4d02bc8f7aef357571e5f130c1790bd563fbedc979"
     },
     {
       "id": "honeset_wide_roller:bed-fit-x",
@@ -374,7 +442,7 @@
     {
       "id": "honeset_wide_roller:bed-contact",
       "pass": true,
-      "detail": "313.263 mm^2 planar bed contact"
+      "detail": "274.888 mm^2 planar bed contact"
     },
     {
       "id": "honeset_wide_roller:unsupported-over45-zero",
@@ -467,19 +535,24 @@
       "detail": "1.000 mm >= 0.35 mm"
     },
     {
-      "id": "clearance:trunnionEndClearance",
-      "pass": true,
-      "detail": "0.600 mm >= 0.35 mm"
-    },
-    {
-      "id": "clearance:trunnionYRadialClearance",
-      "pass": true,
-      "detail": "0.600 mm >= 0.35 mm"
-    },
-    {
-      "id": "clearance:trunnionBottomClearance",
+      "id": "clearance:rollerBoreAxleRadialClearance",
       "pass": true,
       "detail": "0.500 mm >= 0.35 mm"
+    },
+    {
+      "id": "clearance:axleYRadialClearance",
+      "pass": true,
+      "detail": "0.600 mm >= 0.35 mm"
+    },
+    {
+      "id": "clearance:axleBottomClearance",
+      "pass": true,
+      "detail": "0.500 mm >= 0.35 mm"
+    },
+    {
+      "id": "clearance:axleEndProtrusionPerSide",
+      "pass": true,
+      "detail": "6.000 mm >= 0.35 mm"
     },
     {
       "id": "wall:stopBaseThickness",
@@ -492,9 +565,14 @@
       "detail": "9.000 mm >= 2.4 mm"
     },
     {
-      "id": "wall:carriagePocketFloorThickness",
+      "id": "wall:carriageBearingSlotFloorThickness",
       "pass": true,
-      "detail": "2.500 mm >= 2.4 mm"
+      "detail": "3.500 mm >= 2.4 mm"
+    },
+    {
+      "id": "wall:rollerRadialWall",
+      "pass": true,
+      "detail": "6.500 mm >= 2.4 mm"
     },
     {
       "id": "wall:wedgeMinimumThickness",
@@ -509,27 +587,47 @@
     {
       "id": "assembly:honeset_carriage_body/honeset_wide_roller",
       "pass": true,
-      "detail": "minimum separation 0.500 mm >= 0.350 mm across 699 evaluated triangle pairs"
+      "detail": "minimum separation 1.000 mm >= 0.350 mm across 656 evaluated triangle pairs"
     },
     {
       "id": "assembly:honeset_carriage_body/honeset_clamp_wedge",
       "pass": true,
-      "detail": "minimum separation 3.000 mm >= 0.350 mm across 486 evaluated triangle pairs"
+      "detail": "minimum separation 3.000 mm >= 0.350 mm across 476 evaluated triangle pairs"
+    },
+    {
+      "id": "assembly:honeset_carriage_body/honeset_m6_axle_hardware",
+      "pass": true,
+      "detail": "minimum separation 0.500 mm >= 0.350 mm across 616 evaluated triangle pairs"
     },
     {
       "id": "assembly:honeset_wide_roller/honeset_clamp_wedge",
       "pass": true,
-      "detail": "minimum separation 6.225 mm >= 0.350 mm across 666 evaluated triangle pairs"
+      "detail": "minimum separation 6.225 mm >= 0.350 mm across 334 evaluated triangle pairs"
+    },
+    {
+      "id": "assembly:honeset_wide_roller/honeset_m6_axle_hardware",
+      "pass": true,
+      "detail": "minimum separation 0.499 mm >= 0.350 mm across 1536 evaluated triangle pairs"
+    },
+    {
+      "id": "assembly:honeset_clamp_wedge/honeset_m6_axle_hardware",
+      "pass": true,
+      "detail": "minimum separation 13.225 mm >= 0.350 mm across 224 evaluated triangle pairs"
     },
     {
       "id": "assembly-travel:honeset_clamp_wedge_sweep/honeset_carriage_body",
       "pass": true,
-      "detail": "minimum separation 1.000 mm >= 0.350 mm across 179 evaluated triangle pairs"
+      "detail": "minimum separation 1.000 mm >= 0.350 mm across 175 evaluated triangle pairs"
     },
     {
       "id": "assembly-travel:honeset_clamp_wedge_sweep/honeset_wide_roller",
       "pass": true,
-      "detail": "minimum separation 2.630 mm >= 0.350 mm across 203 evaluated triangle pairs"
+      "detail": "minimum separation 2.630 mm >= 0.350 mm across 130 evaluated triangle pairs"
+    },
+    {
+      "id": "assembly-travel:honeset_clamp_wedge_sweep/honeset_m6_axle_hardware",
+      "pass": true,
+      "detail": "minimum separation 9.627 mm >= 0.350 mm across 270 evaluated triangle pairs"
     },
     {
       "id": "blade-range:minimum",
@@ -545,6 +643,11 @@
       "id": "manifest:units",
       "pass": true,
       "detail": "units=mm"
+    },
+    {
+      "id": "dimensions:canonical-byte-reproducible",
+      "pass": true,
+      "detail": "90452ef05b597c789b1b3595b2fd6e89da03faf9d6eb327f210be7431daa6646"
     },
     {
       "id": "manifest:no-hardcoded-local-paths",

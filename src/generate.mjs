@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DESIGN, createPartSet, createPrintableRoller, mechanicalMeasurements, normalizeMeshToBuildPlate, rotateMeshX, signedVolume } from './geometry.mjs';
+import { canonicalJson, createDimensionData } from './dimensions.mjs';
 import { meshBounds, writeBinarySTL } from './stl.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -11,12 +12,20 @@ const outDir = path.join(root, 'dist', 'stl');
 export function generateParts(outputDirectory = outDir) {
   fs.mkdirSync(outputDirectory, { recursive: true });
   const parts = createPartSet(DESIGN);
+  const dimensionsText = canonicalJson(createDimensionData(DESIGN));
+  const dimensionsSha256 = crypto.createHash('sha256').update(dimensionsText).digest('hex');
+  fs.writeFileSync(path.join(outputDirectory, 'dimensions.json'), dimensionsText);
   const manifest = {
     schema: 'honeset25-30-manifest/v1',
     generatedBy: 'pure Node.js parametric mesh generator',
     units: 'mm',
     design: DESIGN,
     measurements: mechanicalMeasurements(DESIGN),
+    dimensionsJson: {
+      filename: 'dimensions.json',
+      canonical: true,
+      sha256: dimensionsSha256
+    },
     parts: {}
   };
   const files = {};
@@ -38,7 +47,7 @@ export function generateParts(outputDirectory = outDir) {
       positiveVolumeMm3: signedVolume(printableMesh),
       bounds,
       printOrientation: name === 'honeset_wide_roller'
-        ? 'axis vertical; full-radius sacrificial collar down; remove collar before assembly'
+        ? 'axis vertical; annular end face down; no sacrificial collar or post-print machining'
         : name === 'honeset_clamp_wedge'
           ? 'inverted; broad flat face down'
           : 'as modeled; flat base down',
